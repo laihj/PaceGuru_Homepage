@@ -4,7 +4,7 @@ import remarkGfm from 'remark-gfm';
 import { getAboutContent } from '../../../lib/about';
 import LanguageSwitcher from '../../../components/LanguageSwitcher';
 import { notFound } from 'next/navigation';
-import { isSupportedLocale } from '../../../lib/i18n';
+import { isSupportedLocale, getHreflang, OG_LOCALE_BY_LOCALE } from '../../../lib/i18n';
 import { absoluteUrl } from '../../../lib/site';
 
 // 三个语言构建期预渲染；未知 locale 走 notFound
@@ -14,8 +14,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const { locale } = await params;
-  const about = getAboutContent(locale);
-  
+
   const texts = {
     en: {
       title: 'About PaceGuru - Apple Watch Running Companion App',
@@ -43,9 +42,13 @@ export async function generateMetadata({ params }) {
     alternates: {
       canonical: canonicalUrl,
       languages: {
-        'en': absoluteUrl('/about/en'),
-        'zh': absoluteUrl('/about/zh'),
-        'ja': absoluteUrl('/about/ja'),
+        [getHreflang('en')]: absoluteUrl('/about/en'),
+        [getHreflang('zh')]: absoluteUrl('/about/zh'),
+        [getHreflang('ja')]: absoluteUrl('/about/ja'),
+        'x-default': absoluteUrl('/about/en'),
+      },
+      types: {
+        'application/rss+xml': absoluteUrl('/feed.xml'),
       },
     },
     openGraph: {
@@ -61,7 +64,7 @@ export async function generateMetadata({ params }) {
           alt: t.title,
         }
       ],
-      locale: locale,
+      locale: OG_LOCALE_BY_LOCALE[locale] || OG_LOCALE_BY_LOCALE.en,
       type: 'website',
     },
     twitter: {
@@ -97,13 +100,13 @@ export default async function AboutLocale({ params }) {
             href={locale === 'en' ? '/' : `/${locale}`}
             className="text-gray-400 hover:text-white font-medium transition-colors text-sm"
           >
-            Home
+            {locale === 'zh' ? '首页' : locale === 'ja' ? 'ホーム' : 'Home'}
           </Link>
           <Link
             href={`/blog/${locale}`}
             className="text-gray-400 hover:text-white font-medium transition-colors text-sm"
           >
-            Blog
+            {locale === 'zh' ? '博客' : locale === 'ja' ? 'ブログ' : 'Blog'}
           </Link>
           <LanguageSwitcher />
         </div>

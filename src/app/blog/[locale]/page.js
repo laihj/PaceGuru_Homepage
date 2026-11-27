@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { getBlogPosts } from '../../../lib/posts';
 import LanguageSwitcher from '../../../components/LanguageSwitcher';
 import { notFound } from 'next/navigation';
-import { isSupportedLocale } from '../../../lib/i18n';
+import { isSupportedLocale, getHreflang, OG_LOCALE_BY_LOCALE } from '../../../lib/i18n';
 import { absoluteUrl } from '../../../lib/site';
 
 // 三个语言构建期预渲染；未知 locale 走 notFound
@@ -40,9 +40,13 @@ export async function generateMetadata({ params }) {
     alternates: {
       canonical: canonicalUrl,
       languages: {
-        'en': absoluteUrl('/blog/en'),
-        'zh': absoluteUrl('/blog/zh'),
-        'ja': absoluteUrl('/blog/ja'),
+        [getHreflang('en')]: absoluteUrl('/blog/en'),
+        [getHreflang('zh')]: absoluteUrl('/blog/zh'),
+        [getHreflang('ja')]: absoluteUrl('/blog/ja'),
+        'x-default': absoluteUrl('/blog/en'),
+      },
+      types: {
+        'application/rss+xml': absoluteUrl('/feed.xml'),
       },
     },
     openGraph: {
@@ -58,7 +62,7 @@ export async function generateMetadata({ params }) {
           alt: t.title,
         }
       ],
-      locale: locale,
+      locale: OG_LOCALE_BY_LOCALE[locale] || OG_LOCALE_BY_LOCALE.en,
       type: 'website',
     },
     twitter: {

@@ -5,9 +5,45 @@ import { getPostBySlug, getBlogPosts, getAdjacentPosts, getRelatedPosts } from '
 import { notFound } from 'next/navigation';
 import BlogNavigation from '../../../../components/BlogNavigation';
 import AppStoreDownload from '../../../../components/AppStoreDownload';
+import MobileStickyCTA from '../../../../components/MobileStickyCTA';
 import LanguageSwitcher from '../../../../components/LanguageSwitcher';
-import { isSupportedLocale, SUPPORTED_LOCALES } from '../../../../lib/i18n';
+import { isSupportedLocale, SUPPORTED_LOCALES, getHreflang, OG_LOCALE_BY_LOCALE } from '../../../../lib/i18n';
 import { SITE_URL, absoluteUrl } from '../../../../lib/site';
+
+// 长文正文中段插入下载 CTA：把 markdown 按二级标题切成若干段，
+// 只有 >= 3 段（即至少 2 个完整章节）才插，避免短文被 CTA 打断。
+function splitArticleForCta(content) {
+  const sections = content.split(/\n(?=## )/);
+  if (sections.length < 3) return null;
+  return {
+    before: sections.slice(0, 2).join('\n'),
+    after: sections.slice(2).join('\n'),
+  };
+}
+
+// 正文/中段拆分后需要渲染两次，组件映射提到模块级复用。
+const markdownComponents = {
+  h1: ({ children }) => <h1 className="text-3xl font-bold text-white mb-6">{children}</h1>,
+  h2: ({ children }) => <h2 className="text-2xl font-semibold text-white mb-4 mt-8">{children}</h2>,
+  h3: ({ children }) => <h3 className="text-xl font-semibold text-white mb-3 mt-6">{children}</h3>,
+  p: ({ children }) => <p className="text-gray-300 mb-4 leading-relaxed">{children}</p>,
+  a: ({ href, children }) => <a href={href} className="text-[#8172AD] hover:underline">{children}</a>,
+  ul: ({ children }) => <ul className="list-disc pl-6 mb-4 text-gray-300">{children}</ul>,
+  ol: ({ children }) => <ol className="list-decimal pl-6 mb-4 text-gray-300">{children}</ol>,
+  li: ({ children }) => <li className="mb-2">{children}</li>,
+  blockquote: ({ children }) => <blockquote className="border-l-4 border-[#8172AD] pl-4 italic text-gray-400 my-4">{children}</blockquote>,
+  img: ({ src, alt }) => {
+    const altText = alt || src?.split('/').pop()?.split('.')[0].replace(/[-_]/g, ' ') || 'PaceGuru running app screenshot';
+    return <img src={src} alt={altText} className="w-4/5 max-w-full h-auto mx-auto block border border-white/10 rounded-lg" loading="lazy" decoding="async" />;
+  },
+  code: ({ inline, children }) => inline
+    ? <code className="bg-white/10 px-2 py-1 rounded text-sm">{children}</code>
+    : <code className="block bg-white/10 p-4 rounded text-sm overflow-x-auto">{children}</code>,
+  table: ({ children }) => <div className="overflow-x-auto my-6"><table className="min-w-full border border-white/10 text-gray-300">{children}</table></div>,
+  thead: ({ children }) => <thead className="bg-white/5">{children}</thead>,
+  th: ({ children }) => <th className="border border-white/10 px-4 py-2 text-left font-semibold text-white">{children}</th>,
+  td: ({ children }) => <td className="border border-white/10 px-4 py-2">{children}</td>,
+};
 
 export async function generateMetadata({ params }) {
   const { locale, slug } = await params;
@@ -24,10 +60,18 @@ export async function generateMetadata({ params }) {
   const description = post.frontmatter.excerpt || post.content.substring(0, 160).replace(/[#*`]/g, '').trim();
   const canonicalUrl = absoluteUrl(`/blog/${locale}/${slug}`);
   const imageUrl = absoluteUrl(post.frontmatter.featuredImage || '/ograph.png');
+  const availableLocales = SUPPORTED_LOCALES.filter(
+    (availableLocale) => getPostBySlug('blog', availableLocale, slug)
+  );
   const alternateLanguages = Object.fromEntries(
-    SUPPORTED_LOCALES
-      .filter(availableLocale => getPostBySlug('blog', availableLocale, slug))
-      .map(availableLocale => [availableLocale, absoluteUrl(`/blog/${availableLocale}/${slug}`)])
+    availableLocales.map((availableLocale) => [
+      getHreflang(availableLocale),
+      absoluteUrl(`/blog/${availableLocale}/${slug}`),
+    ])
+  );
+  // x-default 指向英文版；没有英文版时回退当前页
+  alternateLanguages['x-default'] = absoluteUrl(
+    `/blog/${availableLocales.includes('en') ? 'en' : locale}/${slug}`
   );
 
   return {
@@ -36,6 +80,9 @@ export async function generateMetadata({ params }) {
     alternates: {
       canonical: canonicalUrl,
       languages: alternateLanguages,
+      types: {
+        'application/rss+xml': absoluteUrl('/feed.xml'),
+      },
     },
     openGraph: {
       title: title,
@@ -50,7 +97,7 @@ export async function generateMetadata({ params }) {
           alt: title,
         }
       ],
-      locale: locale,
+      locale: OG_LOCALE_BY_LOCALE[locale] || OG_LOCALE_BY_LOCALE.en,
       type: 'article',
       publishedTime: post.frontmatter.date,
       authors: ['PaceGuru Team'],
@@ -135,10 +182,11 @@ export default async function BlogPost({ params }) {
     image: imageUrl,
     datePublished: post.frontmatter.date,
     dateModified: post.frontmatter.date,
+    inLanguage: getHreflang(locale),
     author: {
       '@type': 'Organization',
       name: 'PaceGuru Team',
-      url: SITE_URL,
+      url: absoluteUrl(`/about/${locale}`),
     },
     publisher: {
       '@type': 'Organization',
@@ -164,12 +212,52 @@ export default async function BlogPost({ params }) {
     ].filter(Boolean).join(', '),
   };
 
+  // Breadcrumb：让搜索结果展示 首页 › 博客 › 文章 的路径
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: t.home,
+        item: absoluteUrl(locale === 'en' ? '/' : `/${locale}`),
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Blog',
+        item: absoluteUrl(`/blog/${locale}`),
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: post.frontmatter.title,
+        item: canonicalUrl,
+      },
+    ],
+  };
+
+  // 正文中段 CTA（仅长文），文案随语言
+  const inlineCtaText = {
+    en: 'Want this on your wrist? PaceGuru runs right on Apple Watch.',
+    zh: '想在手腕上试试？PaceGuru 直接运行在 Apple Watch 上。',
+    ja: 'Apple Watchで試してみませんか？PaceGuruはApple Watchに対応しています。',
+  }[locale] || 'Want this on your wrist? PaceGuru runs right on Apple Watch.';
+  const ctaSplit = splitArticleForCta(post.content);
+
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(articleSchema, null, 2)
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbSchema, null, 2)
         }}
       />
       {/* Navigation */}
@@ -241,38 +329,29 @@ export default async function BlogPost({ params }) {
           <hr className="border-white/10 mx-8" />
 
           <div className="prose prose-lg prose-invert max-w-none p-8 pt-6">
-            <ReactMarkdown
-              remarkPlugins={[remarkGfm]}
-              components={{
-                h1: ({children}) => <h1 className="text-3xl font-bold text-white mb-6">{children}</h1>,
-                h2: ({children}) => <h2 className="text-2xl font-semibold text-white mb-4 mt-8">{children}</h2>,
-                h3: ({children}) => <h3 className="text-xl font-semibold text-white mb-3 mt-6">{children}</h3>,
-                p: ({children}) => <p className="text-gray-300 mb-4 leading-relaxed">{children}</p>,
-                a: ({href, children}) => <a href={href} className="text-[#8172AD] hover:underline">{children}</a>,
-                ul: ({children}) => <ul className="list-disc pl-6 mb-4 text-gray-300">{children}</ul>,
-                ol: ({children}) => <ol className="list-decimal pl-6 mb-4 text-gray-300">{children}</ol>,
-                li: ({children}) => <li className="mb-2">{children}</li>,
-                blockquote: ({children}) => <blockquote className="border-l-4 border-[#8172AD] pl-4 italic text-gray-400 my-4">{children}</blockquote>,
-                img: ({src, alt}) => {
-                  const altText = alt || src?.split('/').pop()?.split('.')[0].replace(/[-_]/g, ' ') || 'PaceGuru running app screenshot';
-                  return <img src={src} alt={altText} className="w-4/5 max-w-full h-auto mx-auto block border border-white/10 rounded-lg" loading="lazy" />;
-                },
-                code: ({inline, children}) => inline
-                  ? <code className="bg-white/10 px-2 py-1 rounded text-sm">{children}</code>
-                  : <code className="block bg-white/10 p-4 rounded text-sm overflow-x-auto">{children}</code>,
-                table: ({children}) => <div className="overflow-x-auto my-6"><table className="min-w-full border border-white/10 text-gray-300">{children}</table></div>,
-                thead: ({children}) => <thead className="bg-white/5">{children}</thead>,
-                th: ({children}) => <th className="border border-white/10 px-4 py-2 text-left font-semibold text-white">{children}</th>,
-                td: ({children}) => <td className="border border-white/10 px-4 py-2">{children}</td>,
-              }}
-            >
-              {post.content}
-            </ReactMarkdown>
+            {ctaSplit ? (
+              <>
+                <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
+                  {ctaSplit.before}
+                </ReactMarkdown>
+                <div className="not-prose my-10 rounded-2xl border border-[#8172AD]/30 bg-[#8172AD]/10 px-6 py-8">
+                  <p className="text-center text-sm text-gray-300 mb-5">{inlineCtaText}</p>
+                  <AppStoreDownload locale={locale} placement="blog-inline" className="!mt-0" />
+                </div>
+                <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
+                  {ctaSplit.after}
+                </ReactMarkdown>
+              </>
+            ) : (
+              <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
+                {post.content}
+              </ReactMarkdown>
+            )}
           </div>
 
           {/* App Store Download CTA */}
           <div className="px-8 pb-8 not-prose">
-            <AppStoreDownload locale={locale} className="mt-8" />
+            <AppStoreDownload locale={locale} placement="blog-end" className="mt-8" />
           </div>
         </div>
 
@@ -285,6 +364,8 @@ export default async function BlogPost({ params }) {
           texts={texts}
         />
       </main>
+
+      <MobileStickyCTA locale={locale} />
     </div>
   );
 }

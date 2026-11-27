@@ -1,5 +1,6 @@
-export default function QandA({ locale }) {
-  const qaData = {
+// 页面（首页）也需要这份问答来生成 FAQPage 结构化数据，
+// 因此把数据抽到模块级并导出，组件与 JSON-LD 共用同一份文案。
+const QA_DATA = {
     en: {
       title: "Frequently Asked Questions",
       features: [
@@ -107,7 +108,12 @@ export default function QandA({ locale }) {
     }
   };
 
-  const data = qaData[locale] || qaData.en;
+export function getQandAData(locale) {
+  return QA_DATA[locale] || QA_DATA.en;
+}
+
+export default function QandA({ locale }) {
+  const data = getQandAData(locale);
 
   return (
     <section className="py-16 px-4">

@@ -1,10 +1,13 @@
 'use client';
 
+import Image from 'next/image';
 import { useState, useEffect } from 'react';
+import { getAppStoreUrl } from '../../lib/app-store';
 
 export default function StorePage() {
   const [countdown, setCountdown] = useState(3);
-  const appStoreUrl = "https://apps.apple.com/us/app/paceguru/id6468926049";
+  // 该落地页面向中文用户，直接进中国区店面
+  const appStoreUrl = getAppStoreUrl({ locale: 'zh', placement: 'store-redirect' });
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -19,7 +22,7 @@ export default function StorePage() {
     }, 1000);
 
     return () => clearInterval(timer);
-  }, []);
+  }, [appStoreUrl]);
 
   return (
 
@@ -33,10 +36,13 @@ export default function StorePage() {
           </h1>
 
           <div className="mb-8">
-            <img
+            <Image
               src="/images/screenshots/zh/home.png"
               alt="PaceGuru Screenshot"
-              className="w-full max-w-md mx-auto rounded-lg shadow-lg"
+              width={1179}
+              height={2556}
+              sizes="(max-width: 768px) 100vw, 448px"
+              className="w-full max-w-md h-auto mx-auto rounded-lg shadow-lg"
             />
           </div>
 

@@ -21,6 +21,23 @@ function normalizeTerm(value) {
   return String(value || '').trim().toLocaleLowerCase();
 }
 
+// 没写 excerpt 的文章自动截取开头正文作为摘要：
+// 博客列表、OG description、JSON-LD 都靠它，避免出现空摘要。
+function deriveExcerpt(content, maxLength = 140) {
+  const plain = content
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/^#{1,6}\s+.*$/gm, ' ')
+    .replace(/^\s*[-*+]\s+/gm, ' ')
+    .replace(/[*_`>#|]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  if (plain.length <= maxLength) return plain;
+  return `${plain.slice(0, maxLength).trimEnd()}…`;
+}
+
 // Get all posts for a specific type (blog) and locale
 export function getPosts(type, locale = 'en') {
   const fullPath = path.join(contentDirectory, type, locale);
@@ -44,7 +61,7 @@ export function getPosts(type, locale = 'en') {
           ...data,
           title: data.title || 'Untitled',
           date: data.date || new Date().toISOString(),
-          excerpt: data.excerpt || '',
+          excerpt: data.excerpt || deriveExcerpt(content),
           category: data.category || 'general',
           tags: normalizeList(data.tags),
           related: normalizeList(data.related)
@@ -74,7 +91,7 @@ export function getPostBySlug(type, locale, slug) {
       ...data,
       title: data.title || 'Untitled',
       date: data.date || new Date().toISOString(),
-      excerpt: data.excerpt || '',
+      excerpt: data.excerpt || deriveExcerpt(content),
       category: data.category || 'general',
       tags: normalizeList(data.tags),
       related: normalizeList(data.related)

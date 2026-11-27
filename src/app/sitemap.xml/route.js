@@ -1,6 +1,7 @@
 import { getBlogPosts, getPostBySlug } from '../../lib/posts';
 import { getAboutContent } from '../../lib/about';
 import { SITE_URL } from '../../lib/site';
+import { getHreflang } from '../../lib/i18n';
 
 export async function GET() {
   const baseUrl = SITE_URL;
@@ -38,15 +39,17 @@ export async function GET() {
     sitemap += '  </url>\n';
   };
   
-  const homeAlternates = Object.fromEntries(
-    locales.map(locale => [locale, `${baseUrl}/${locale}`])
-  );
-  const aboutAlternates = Object.fromEntries(
-    locales.map(locale => [locale, `${baseUrl}/about/${locale}`])
-  );
-  const blogAlternates = Object.fromEntries(
-    locales.map(locale => [locale, `${baseUrl}/blog/${locale}`])
-  );
+  // hreflang 用 zh-CN，并补 x-default 指向英文版
+  const alternatesFor = (pathForLocale) => ({
+    ...Object.fromEntries(
+      locales.map(locale => [getHreflang(locale), pathForLocale(locale)])
+    ),
+    'x-default': pathForLocale('en'),
+  });
+
+  const homeAlternates = alternatesFor(locale => `${baseUrl}/${locale}`);
+  const aboutAlternates = alternatesFor(locale => `${baseUrl}/about/${locale}`);
+  const blogAlternates = alternatesFor(locale => `${baseUrl}/blog/${locale}`);
 
   // Add homepage URLs
   locales.forEach(locale => {
@@ -76,15 +79,25 @@ export async function GET() {
     const posts = getBlogPosts(locale);
     posts.forEach(post => {
       const postUrl = `${baseUrl}/blog/${locale}/${post.slug}`;
-      const postAlternates = Object.fromEntries(
-        locales
-          .filter(availableLocale => getPostBySlug('blog', availableLocale, post.slug))
-          .map(availableLocale => [availableLocale, `${baseUrl}/blog/${availableLocale}/${post.slug}`])
+      const availableLocales = locales.filter(availableLocale =>
+        getPostBySlug('blog', availableLocale, post.slug)
       );
+      const postAlternates = Object.fromEntries(
+        availableLocales.map(availableLocale => [
+          getHreflang(availableLocale),
+          `${baseUrl}/blog/${availableLocale}/${post.slug}`,
+        ])
+      );
+      postAlternates['x-default'] = availableLocales.includes('en')
+        ? `${baseUrl}/blog/en/${post.slug}`
+        : postUrl;
       addUrl(postUrl, post.frontmatter.date, 'monthly', '0.7', postAlternates);
     });
   });
-  
+
+  // Hansons 马拉松计划落地页（语言通过 ?lang= 切换，单条 URL 即可）
+  addUrl(`${baseUrl}/plans/hanson`, new Date().toISOString().split('T')[0], 'monthly', '0.6');
+
   sitemap += '</urlset>';
   
   return new Response(sitemap, {

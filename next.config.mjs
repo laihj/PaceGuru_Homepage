@@ -19,16 +19,6 @@ const nextConfig = {
   // Strict mode
   reactStrictMode: true,
 
-  // Turbopack configuration (Next.js 16+)
-  turbopack: {
-    rules: {
-      '*.svg': {
-        loaders: ['@svgr/webpack'],
-        as: '*.js',
-      },
-    },
-  },
-
   // Headers for security and caching
   async headers() {
     return [

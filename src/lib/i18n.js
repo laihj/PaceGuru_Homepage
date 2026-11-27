@@ -6,6 +6,24 @@ export function isSupportedLocale(locale) {
   return SUPPORTED_LOCALES.includes(locale);
 }
 
+// hreflang / OpenGraph 使用带地区的语言标签，页面内统一从这里取，避免
+// 有的页面写 zh、有的写 zh-CN 导致同一页面出现两套 hreflang。
+export const HREFLANG_BY_LOCALE = {
+  en: 'en',
+  zh: 'zh-CN',
+  ja: 'ja',
+};
+
+export const OG_LOCALE_BY_LOCALE = {
+  en: 'en_US',
+  zh: 'zh_CN',
+  ja: 'ja_JP',
+};
+
+export function getHreflang(locale) {
+  return HREFLANG_BY_LOCALE[locale] || HREFLANG_BY_LOCALE.en;
+}
+
 // 语言名称映射
 export const LOCALE_NAMES = {
   'en': 'English',
@@ -60,6 +78,8 @@ export function setStoredLocale(locale) {
   try {
     if (SUPPORTED_LOCALES.includes(locale)) {
       localStorage.setItem('preferred-locale', locale);
+      // 同时写 cookie，让 middleware 在 /、/about、/blog 做服务端语言跳转时能读到
+      document.cookie = `preferred-locale=${locale}; path=/; max-age=31536000; SameSite=Lax`;
     }
   } catch (error) {
     console.error('Error storing locale:', error);

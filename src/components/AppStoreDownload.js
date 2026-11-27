@@ -1,8 +1,13 @@
 'use client';
 
 import { useMemo } from 'react';
+import { getAppStoreUrl } from '../lib/app-store';
 
-export default function AppStoreDownload({ locale, className = "", campaignSource = "website" }) {
+export default function AppStoreDownload({
+  locale,
+  className = "",
+  placement = "blog-post",
+}) {
   const texts = {
     en: {
       downloadApp: "Download on App Store",
@@ -20,18 +25,11 @@ export default function AppStoreDownload({ locale, className = "", campaignSourc
 
   const t = texts[locale] || texts.en;
 
-  // 构建带追踪参数的 App Store 链接
-  const appStoreUrl = useMemo(() => {
-    const baseUrl = "https://apps.apple.com/us/app/paceguru/id6468926049";
-    const url = new URL(baseUrl);
-
-    // App Store Affiliate Tracking Parameters
-    url.searchParams.set('pt', '123456789'); // Partner token (需要替换为实际的)
-    url.searchParams.set('ct', campaignSource); // Campaign token (来源标识)
-    url.searchParams.set('mt', '8'); // Media type (8 = Website)
-
-    return url.toString();
-  }, [campaignSource]);
+  // 按语言选择店面，并用 ct 标记入口位置（hero / blog-inline / blog-end ...）
+  const appStoreUrl = useMemo(
+    () => getAppStoreUrl({ locale, placement }),
+    [locale, placement]
+  );
 
   return (
     <div className={`flex flex-col sm:flex-row gap-4 justify-center items-center ${className}`}>

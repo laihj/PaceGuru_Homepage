@@ -26,13 +26,17 @@ export const metadata = {
     telephone: false,
   },
   metadataBase: new URL(SITE_URL),
+  applicationName: 'PaceGuru',
+  // 根布局不设置 canonical/languages：canonical 由各页面自己声明，
+  // 否则 /store、/plans/hanson 等页面会继承站点首页的 canonical。
   alternates: {
-    canonical: '/',
-    languages: {
-      'en': '/en',
-      'zh-CN': '/zh',
-      'ja': '/ja',
+    types: {
+      'application/rss+xml': `${SITE_URL}/feed.xml`,
     },
+  },
+  other: {
+    // iOS Safari 顶部 Smart App Banner
+    'apple-itunes-app': 'app-id=6468926049',
   },
   openGraph: {
     title: "PaceGuru - Your Ultimate Apple Watch Running Companion",
@@ -71,7 +75,7 @@ export const metadata = {
   icons: {
     icon: '/favicon.ico',
     shortcut: '/favicon.ico',
-    apple: '/ograph.png',
+    apple: '/apple-touch-icon.png',
   },
   manifest: '/site.webmanifest',
 };

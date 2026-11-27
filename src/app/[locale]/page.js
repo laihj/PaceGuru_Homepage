@@ -1,16 +1,30 @@
+import fs from "node:fs";
+import path from "node:path";
 import Image from "next/image";
 import Link from "next/link";
 import LanguageSwitcher from "../../components/LanguageSwitcher";
-import QandA from "../../components/QandA";
+import QandA, { getQandAData } from "../../components/QandA";
 import PhoneMockup from "../../components/PhoneMockup";
+import MobileStickyCTA from "../../components/MobileStickyCTA";
 import { notFound } from 'next/navigation';
 import { isSupportedLocale } from '../../lib/i18n';
 import { SITE_URL } from '../../lib/site';
+import { getAppStoreUrl } from '../../lib/app-store';
 
-function AppStoreButton({ size = 'lg', label }) {
+const SCREENSHOT_DIR = path.join(process.cwd(), 'public', 'images', 'screenshots');
+
+// 构建期检查该语言是否已有这张截图，缺失时回退英文：
+// 新语言（如日语）还没补图时不会出现 404 空白手机框，
+// 用户把 /public/images/screenshots/<locale>/*.png 补上后重新构建即自动切换。
+function screenshotPath(locale, name) {
+  const available = fs.existsSync(path.join(SCREENSHOT_DIR, locale, `${name}.png`));
+  return `/images/screenshots/${available ? locale : 'en'}/${name}.png`;
+}
+
+function AppStoreButton({ size = 'lg', label, locale = 'en', placement = 'home' }) {
   return (
     <a
-      href="https://apps.apple.com/us/app/paceguru/id6468926049"
+      href={getAppStoreUrl({ locale, placement })}
       target="_blank"
       rel="noopener noreferrer"
       className={`inline-flex items-center gap-3 bg-white text-black font-bold rounded-2xl hover:bg-gray-100 transition-all shadow-lg hover:shadow-xl active:scale-95 ${size === 'lg' ? 'px-8 py-4 text-base' : 'px-6 py-3 text-sm'}`}
@@ -89,6 +103,10 @@ export async function generateMetadata({ params }) {
         'en': `${baseUrl}/en`,
         'zh-CN': `${baseUrl}/zh`,
         'ja': `${baseUrl}/ja`,
+        'x-default': `${baseUrl}/en`,
+      },
+      types: {
+        'application/rss+xml': `${baseUrl}/feed.xml`,
       },
     },
   };
@@ -109,8 +127,6 @@ export default async function LocalizedHome({ params }) {
       heroBadge: "Apple Watch & iPhone",
       downloadApp: "Download on App Store",
       freeLabel: "Free to Download",
-      statsRating: "App Store Rating",
-      statsRatingValue: "4.8 ★",
       statsDownloadsValue: "10K+",
       statsDownloads: "Active Runners",
       statsPlansValue: "5+",
@@ -179,8 +195,6 @@ export default async function LocalizedHome({ params }) {
       heroBadge: "Apple Watch · iPhone",
       downloadApp: "在 App Store 下载",
       freeLabel: "免费下载",
-      statsRating: "App Store 评分",
-      statsRatingValue: "4.8 ★",
       statsDownloadsValue: "10K+",
       statsDownloads: "正在使用的跑者",
       statsPlansValue: "5+",
@@ -249,8 +263,6 @@ export default async function LocalizedHome({ params }) {
       heroBadge: "Apple Watch & iPhone対応",
       downloadApp: "App Storeでダウンロード",
       freeLabel: "無料でダウンロード",
-      statsRating: "App Store評価",
-      statsRatingValue: "4.8 ★",
       statsDownloadsValue: "10K+",
       statsDownloads: "アクティブランナー",
       statsPlansValue: "5+",
@@ -323,23 +335,20 @@ export default async function LocalizedHome({ params }) {
       applicationCategory: "HealthApplication",
       operatingSystem: "iOS, watchOS",
       offers: { price: "0", priceCurrency: "USD" },
-      aggregateRating: { ratingValue: "4.8", ratingCount: "1250" }
     },
     zh: {
       name: "PaceGuru",
       description: "PaceGuru - 您的 Apple Watch 跑步伴侣。同步、分析、提升跑步表现。",
-      applicationCategory: "健康应用",
+      applicationCategory: "HealthApplication",
       operatingSystem: "iOS, watchOS",
       offers: { price: "0", priceCurrency: "CNY" },
-      aggregateRating: { ratingValue: "4.8", ratingCount: "1250" }
     },
     ja: {
       name: "PaceGuru",
       description: "PaceGuru - あなたのApple Watchランニングコンパニオン。ランニングパフォーマンスを同期・分析・改善。",
-      applicationCategory: "ヘルスケアアプリ",
+      applicationCategory: "HealthApplication",
       operatingSystem: "iOS, watchOS",
       offers: { price: "0", priceCurrency: "JPY" },
-      aggregateRating: { ratingValue: "4.8", ratingCount: "1250" }
     }
   };
 
@@ -355,14 +364,8 @@ export default async function LocalizedHome({ params }) {
     applicationCategory: appData.applicationCategory,
     operatingSystem: appData.operatingSystem,
     offers: { '@type': 'Offer', price: appData.offers.price, priceCurrency: appData.offers.priceCurrency },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: appData.aggregateRating.ratingValue,
-      ratingCount: appData.aggregateRating.ratingCount,
-      bestRating: '5',
-      worstRating: '1'
-    },
-    url: 'https://apps.apple.com/us/app/paceguru/id6468926049',
+    url: getAppStoreUrl({ locale, placement: 'schema' }),
+    inLanguage: locale === 'zh' ? 'zh-CN' : locale,
     author: { '@type': 'Organization', name: 'PaceGuru Team', url: baseUrl },
     publisher: { '@type': 'Organization', name: 'PaceGuru', url: baseUrl },
     featureList: ['Apple Watch sync', 'Running data analysis', 'Heart rate zones', 'Training plans', 'VDOT calculator', 'Pace calculator', 'Shoe tracking', 'AI running analysis']
@@ -385,11 +388,23 @@ export default async function LocalizedHome({ params }) {
     name: appData.name,
     url: baseUrl,
     description: appData.description,
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: `${baseUrl}/blog/{locale}/?search={search_term_string}`,
-      'query-input': 'required name=search_term_string'
-    }
+    inLanguage: locale === 'zh' ? 'zh-CN' : locale,
+  };
+
+  // FAQPage：与页面下方 Q&A 区块使用同一份文案，避免结构化数据和可见内容不一致。
+  const qa = getQandAData(locale);
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: locale === 'zh' ? 'zh-CN' : locale,
+    mainEntity: qa.features.map((item) => ({
+      '@type': 'Question',
+      name: item.title,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: [item.description, ...item.points].join(' '),
+      },
+    })),
   };
 
   const featureIcons = [
@@ -421,6 +436,7 @@ export default async function LocalizedHome({ params }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema, null, 2) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema, null, 2) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webSiteSchema, null, 2) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema, null, 2) }} />
 
       {/* Navigation */}
       <nav className="absolute top-0 right-0 p-6 z-10">
@@ -460,31 +476,19 @@ export default async function LocalizedHome({ params }) {
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
-                  <AppStoreButton size="lg" label={t.downloadApp} />
+                  <AppStoreButton size="lg" label={t.downloadApp} locale={locale} placement="hero" />
                   <span className="text-gray-500 text-sm">{t.freeLabel}</span>
-                </div>
-
-                {/* Mini rating */}
-                <div className="mt-10 flex items-center gap-4">
-                  <div className="flex -space-x-2">
-                    {[...Array(4)].map((_, i) => (
-                      <div key={i} className="w-8 h-8 rounded-full bg-gradient-to-br from-[#8172AD] to-indigo-500 border-2 border-[#0a0a0a]" />
-                    ))}
-                  </div>
-                  <div className="text-sm text-gray-400">
-                    <span className="text-white font-semibold">4.8 ★</span> from 1,250+ runners
-                  </div>
                 </div>
               </div>
 
               {/* Right – phone mockup */}
               <div className="flex justify-center lg:justify-end">
                 <PhoneMockup
-                  src={`/images/screenshots/${locale}/home.png`}
+                  src={screenshotPath(locale, 'home')}
                   alt={t.heroTagline}
                   label={t.heroBadge}
                   priority
-                  watchSrc={`/images/screenshots/${locale}/home-watch.png`}
+                  watchSrc={screenshotPath(locale, 'home-watch')}
                   watchAlt={t.heroBadge}
                   watchLabel={t.heroBadge}
                 />
@@ -495,11 +499,7 @@ export default async function LocalizedHome({ params }) {
 
         {/* ── STATS BANNER ── */}
         <section className="border-y border-white/10 bg-white/5">
-          <div className="max-w-4xl mx-auto px-6 py-10 grid grid-cols-3 gap-8 text-center">
-            <div>
-              <div className="text-3xl sm:text-4xl font-black text-white mb-1">{t.statsRatingValue}</div>
-              <div className="text-sm text-gray-400">{t.statsRating}</div>
-            </div>
+          <div className="max-w-2xl mx-auto px-6 py-10 grid grid-cols-2 gap-8 text-center">
             <div>
               <div className="text-3xl sm:text-4xl font-black text-white mb-1">{t.statsDownloadsValue}</div>
               <div className="text-sm text-gray-400">{t.statsDownloads}</div>
@@ -524,10 +524,6 @@ export default async function LocalizedHome({ params }) {
                 const shotKeys = ['sync', 'analytics', 'training'];
                 // 只有 Pro Plans（training）旁边叠加 Apple Watch
                 return t.showcase.map((item, i) => {
-                  // 日文尚未提供独立截图时，详情页洞察沿用英文截图。
-                  // 其他截图仍保留各语言自己的资源路径。
-                  const screenshotLocale = locale === 'ja' && shotKeys[i] === 'analytics' ? 'en' : locale;
-
                   return (
                   <div
                     key={i}
@@ -549,10 +545,10 @@ export default async function LocalizedHome({ params }) {
                     {/* Mockup */}
                     <div className={`flex justify-center ${i % 2 === 1 ? 'lg:col-start-1 lg:row-start-1' : ''}`}>
                       <PhoneMockup
-                        src={`/images/screenshots/${screenshotLocale}/${shotKeys[i]}.png`}
+                        src={screenshotPath(locale, shotKeys[i])}
                         alt={`${item.title}`}
                         label={item.tag}
-                        watchSrc={shotKeys[i] === 'training' ? `/images/screenshots/${locale}/training-watch.png` : undefined}
+                        watchSrc={shotKeys[i] === 'training' ? screenshotPath(locale, 'training-watch') : undefined}
                         watchAlt={`${item.title} – Apple Watch`}
                         watchLabel={item.tag}
                       />
@@ -634,11 +630,10 @@ export default async function LocalizedHome({ params }) {
                 <div className="bg-white/5 border border-white/10 p-6 rounded-2xl">
                   <div className="flex gap-6">
                     <div className="w-28 h-40 flex-shrink-0">
-                      <img
+                      <Image
                         src={`/images/books/hanson${locale === 'en' ? '_en' : ''}.jpg`}
                         alt={locale === 'en' ? 'Hansons Marathon Method' : '汉森马拉松训练法'}
-                        width="112" height="160"
-                        loading="lazy"
+                        width={112} height={160}
                         className="w-full h-full object-cover rounded-lg"
                       />
                     </div>
@@ -666,11 +661,10 @@ export default async function LocalizedHome({ params }) {
                 <div className="bg-white/5 border border-white/10 p-6 rounded-2xl">
                   <div className="flex gap-6">
                     <div className="w-28 h-40 flex-shrink-0">
-                      <img
+                      <Image
                         src={`/images/books/daniels${locale === 'en' ? '_en' : ''}.jpg`}
                         alt={locale === 'en' ? "Daniels' Running Formula" : '丹尼尔斯经典跑步训练法'}
-                        width="112" height="160"
-                        loading="lazy"
+                        width={112} height={160}
                         className="w-full h-full object-cover rounded-lg"
                       />
                     </div>
@@ -707,7 +701,7 @@ export default async function LocalizedHome({ params }) {
             <p className="text-gray-400 text-lg mb-10">
               {t.getStartedSubtitle}
             </p>
-            <AppStoreButton size="lg" label={t.downloadApp} />
+            <AppStoreButton size="lg" label={t.downloadApp} locale={locale} placement="landing-footer" />
           </div>
         </section>
 
@@ -721,6 +715,9 @@ export default async function LocalizedHome({ params }) {
               </a>
             </div>
             <div className="flex gap-6">
+              <a href="https://vdot.paceguru.app" className="hover:text-gray-300 transition-colors">
+                {locale === 'zh' ? 'VDOT 计算器' : locale === 'ja' ? 'VDOT計算機' : 'VDOT Calculator'}
+              </a>
               <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer" className="hover:text-gray-300 transition-colors">
                 {t.termsOfService}
               </a>
@@ -731,6 +728,9 @@ export default async function LocalizedHome({ params }) {
           </div>
         </footer>
       </main>
+
+      {/* 移动端滚动后出现的下载条 */}
+      <MobileStickyCTA locale={locale} />
     </div>
   );
 }
