@@ -10,18 +10,7 @@ import LanguageSwitcher from '../../../../components/LanguageSwitcher';
 import { isSupportedLocale, SUPPORTED_LOCALES, getHreflang, OG_LOCALE_BY_LOCALE } from '../../../../lib/i18n';
 import { SITE_URL, absoluteUrl } from '../../../../lib/site';
 
-// 长文正文中段插入下载 CTA：把 markdown 按二级标题切成若干段，
-// 只有 >= 3 段（即至少 2 个完整章节）才插，避免短文被 CTA 打断。
-function splitArticleForCta(content) {
-  const sections = content.split(/\n(?=## )/);
-  if (sections.length < 3) return null;
-  return {
-    before: sections.slice(0, 2).join('\n'),
-    after: sections.slice(2).join('\n'),
-  };
-}
-
-// 正文/中段拆分后需要渲染两次，组件映射提到模块级复用。
+// 正文组件映射提到模块级复用。
 const markdownComponents = {
   h1: ({ children }) => <h1 className="text-3xl font-bold text-white mb-6">{children}</h1>,
   h2: ({ children }) => <h2 className="text-2xl font-semibold text-white mb-4 mt-8">{children}</h2>,
@@ -238,14 +227,6 @@ export default async function BlogPost({ params }) {
     ],
   };
 
-  // 正文中段 CTA（仅长文），文案随语言
-  const inlineCtaText = {
-    en: 'Want this on your wrist? PaceGuru runs right on Apple Watch.',
-    zh: '想在手腕上试试？PaceGuru 直接运行在 Apple Watch 上。',
-    ja: 'Apple Watchで試してみませんか？PaceGuruはApple Watchに対応しています。',
-  }[locale] || 'Want this on your wrist? PaceGuru runs right on Apple Watch.';
-  const ctaSplit = splitArticleForCta(post.content);
-
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-white">
       <script
@@ -329,24 +310,9 @@ export default async function BlogPost({ params }) {
           <hr className="border-white/10 mx-8" />
 
           <div className="prose prose-lg prose-invert max-w-none p-8 pt-6">
-            {ctaSplit ? (
-              <>
-                <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
-                  {ctaSplit.before}
-                </ReactMarkdown>
-                <div className="not-prose my-10 rounded-2xl border border-[#8172AD]/30 bg-[#8172AD]/10 px-6 py-8">
-                  <p className="text-center text-sm text-gray-300 mb-5">{inlineCtaText}</p>
-                  <AppStoreDownload locale={locale} placement="blog-inline" className="!mt-0" />
-                </div>
-                <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
-                  {ctaSplit.after}
-                </ReactMarkdown>
-              </>
-            ) : (
-              <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
-                {post.content}
-              </ReactMarkdown>
-            )}
+            <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
+              {post.content}
+            </ReactMarkdown>
           </div>
 
           {/* App Store Download CTA */}
