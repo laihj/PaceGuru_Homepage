@@ -65,6 +65,12 @@
 .currentRace > *:first-child { padding-left: 14px; }
 .currentRace em { display: inline-block; margin-left: 8px; color: var(--vdot-accent-deep); font-size: 11px; font-style: normal; font-weight: 700; }
 .guidance { max-width: 690px; padding: 75px 0 112px; border-top: 1px solid var(--vdot-line); }
+.appCta { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: 32px 36px; margin-bottom: 64px; border: 1px solid var(--vdot-line); border-radius: 18px; background: var(--vdot-panel); }
+.appCtaText { max-width: 600px; }
+.appCtaText h2 { margin: 8px 0 10px; font-size: clamp(22px, 3vw, 28px); letter-spacing: -0.04em; line-height: 1.15; }
+.appCtaText > p:last-child { margin: 0; color: var(--vdot-muted); font-size: 15px; line-height: 1.7; }
+.appCtaButton { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; min-height: 46px; padding: 0 22px; border-radius: 12px; background: var(--vdot-accent-deep); color: #fff; font-size: 14px; font-weight: 700; text-decoration: none; transition: background .16s ease, transform .16s ease; }
+.appCtaButton:hover { background: var(--vdot-accent); transform: translateY(-1px); }
 .guidance > p:not(.eyebrow) { max-width: 600px; margin: 20px 0 24px; color: var(--vdot-muted); font-size: 17px; line-height: 1.8; }
 .guidance a { color: var(--vdot-accent-deep); font-weight: 700; text-decoration: none; }
 .guidance a span { margin-left: 6px; font-size: 20px; }
@@ -90,6 +96,8 @@
   .predictionRow strong { font-size: 15px; }
   .currentRace em { display: block; margin: 3px 0 0; }
   .guidance { padding: 54px 0 72px; }
+  .appCta { flex-direction: column; align-items: flex-start; padding: 24px 20px; margin-bottom: 44px; }
+  .appCtaButton { width: 100%; }
   .footer { display: block; }
   .footer a { display: inline-block; margin-top: 10px; }
 }

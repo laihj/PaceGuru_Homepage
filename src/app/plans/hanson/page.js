@@ -10,6 +10,7 @@ import DataTable from './components/DataTable';
 // Simple language switcher for Hanson plan page
 import { useSearchParams, usePathname, useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { getAppStoreUrl } from '../../../lib/app-store';
 
 const texts = {
   zh: {
@@ -186,7 +187,7 @@ function HansonPageContent() {
               </div>
             </div>
             <a
-              href="https://apps.apple.com/us/app/paceguru/id6468926049"
+              href={getAppStoreUrl({ locale, placement: 'hanson-plan' })}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={t.appCtaButton}

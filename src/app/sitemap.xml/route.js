@@ -95,8 +95,12 @@ export async function GET() {
     });
   });
 
-  // Hansons 马拉松计划落地页（语言通过 ?lang= 切换，单条 URL 即可）
-  addUrl(`${baseUrl}/plans/hanson`, new Date().toISOString().split('T')[0], 'monthly', '0.6');
+  // Hansons 马拉松计划落地页（补齐中英 hreflang 与较高权重；vdot 子域由 /vdot/sitemap.xml 独立提供）
+  addUrl(`${baseUrl}/plans/hanson`, new Date().toISOString().split('T')[0], 'monthly', '0.8', {
+    en: `${baseUrl}/plans/hanson?lang=en`,
+    'zh-CN': `${baseUrl}/plans/hanson?lang=zh`,
+    'x-default': `${baseUrl}/plans/hanson?lang=en`,
+  });
 
   sitemap += '</urlset>';
   

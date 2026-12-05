@@ -714,9 +714,12 @@ export default async function LocalizedHome({ params }) {
                 hamainter@gmail.com
               </a>
             </div>
-            <div className="flex gap-6">
-              <a href="https://vdot.paceguru.app" className="hover:text-gray-300 transition-colors">
+            <div className="flex flex-wrap justify-center gap-6">
+              <a href={locale === 'zh' ? 'https://vdot.paceguru.app/' : `https://vdot.paceguru.app/${locale}`} className="hover:text-gray-300 transition-colors">
                 {locale === 'zh' ? 'VDOT 计算器' : locale === 'ja' ? 'VDOT計算機' : 'VDOT Calculator'}
+              </a>
+              <a href={`/plans/hanson?lang=${locale === 'zh' ? 'zh' : 'en'}`} className="hover:text-gray-300 transition-colors">
+                {locale === 'zh' ? '汉森马拉松计划' : locale === 'ja' ? 'ハンソン・マラソン計画' : 'Hansons Marathon Plan'}
               </a>
               <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer" className="hover:text-gray-300 transition-colors">
                 {t.termsOfService}

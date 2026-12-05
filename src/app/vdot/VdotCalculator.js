@@ -10,6 +10,7 @@ import {
   getVdotForRace,
 } from '../../lib/vdot';
 import { DEFAULT_VDOT_LOCALE, VDOT_LOCALES, getVdotCopy, vdotPath } from '../../lib/vdot-i18n';
+import { getAppStoreUrl } from '../../lib/app-store';
 import styles from './vdot.module.css';
 
 const DEFAULT_TIME = { hours: '0', minutes: '25', seconds: '0' };
@@ -172,6 +173,22 @@ export default function VdotCalculator({ locale = DEFAULT_VDOT_LOCALE }) {
             </div>
           </section>
         )}
+
+        <section className={styles.appCta} aria-label={copy.appCtaTitle}>
+          <div className={styles.appCtaText}>
+            <p className={styles.eyebrow}>{copy.appCtaEyebrow}</p>
+            <h2>{copy.appCtaTitle}</h2>
+            <p>{copy.appCtaDescription}</p>
+          </div>
+          <a
+            className={styles.appCtaButton}
+            href={getAppStoreUrl({ locale, placement: 'vdot-calculator' })}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {copy.appCtaButton}
+          </a>
+        </section>
 
         <section className={styles.guidance}>
           <p className={styles.eyebrow}>{copy.guidanceEyebrow}</p>
