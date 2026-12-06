@@ -122,55 +122,89 @@ export default async function LocalizedHome({ params }) {
   const texts = {
     en: {
       title: "PaceGuru",
-      heroTagline: "Train Smarter.\nRun Faster.",
-      heroSubtitle: "Your all-in-one running companion for Apple Watch. Effortlessly sync, analyze, and crush your running goals.",
+      heroTagline: "The Training Brain\nYour Apple Watch Deserves.",
+      heroSubtitle: "Garmin-grade training load, structured workouts synced natively to Apple Watch, and deep post-run insights—built for Apple Health with zero extra hardware.",
       heroBadge: "Apple Watch & iPhone",
       downloadApp: "Download on App Store",
       freeLabel: "Free to Download",
-      statsDownloadsValue: "10K+",
-      statsDownloads: "Active Runners",
-      statsPlansValue: "5+",
-      statsPlans: "Training Plans",
-      showcaseTitle: "Everything You Need to Level Up",
+      heroMeta: "Direct Apple Health sync · Data stays on your device & iCloud · No account required",
+      pillars: [
+        {
+          title: "Apple Health Native",
+          desc: "Direct read/write with Apple Health and iCloud. Zero account sign-up and zero third-party data lock-in.",
+        },
+        {
+          title: "WorkoutKit Native Sync",
+          desc: "Push custom intervals and 18-week marathon plans straight into Apple Watch Workout with live pace alerts.",
+        },
+        {
+          title: "Sports Science Core",
+          desc: "Grounded in Jack Daniels' VDOT, Karvonen heart rate reserve, and cumulative fatigue recovery modeling.",
+        },
+      ],
+      showcaseTitle: "Built Around Every Phase of Your Training",
+      showcaseSubtitle: "From deciding today's effort before you lace up, to reviewing every split and shoe mile afterward.",
       showcase: [
         {
-          tag: "Sync Charts",
-          title: "See how your heart\nresponds to every mile",
-          desc: "Pace and heart rate, perfectly synced on one timeline. Drag two cursors to spot the exact moment your effort spiked.",
+          step: "01 · Pre-Run Readiness",
+          title: "Know if today is for\npushing pace—or recovery",
+          desc: "Track cumulative fatigue, HRV, and VO2max trends at a glance, alongside 5 Pace Zones and 5 Heart Rate Zones calibrated from your latest fitness.",
+          points: [
+            "Real-time fatigue recovery timeline & readiness status",
+            "Overnight HRV trend & VO2max progression",
+            "Side-by-side 5 Pace Zones, HR Zones, and On This Day history",
+          ],
         },
         {
-          tag: "Run Insights",
-          title: "See what changed\nin every run",
-          desc: "PaceGuru highlights signals worth a closer look—like heart-rate drift—alongside your pace and training notes, so your next run starts with more context.",
+          step: "02 · Mid-Run Execution",
+          title: "Custom intervals & marathon\nplans, right on your wrist",
+          desc: "Build multi-step workouts visually or load a 18-week Hansons / Daniels marathon plan auto-paced to your goal time—then push natively to Apple Watch via WorkoutKit.",
+          points: [
+            "Structured warm-up, repeat intervals, recovery, and cool-down blocks",
+            "Auto-calculated Easy, Tempo, Strength & Speed paces from your race goal",
+            "Native Apple Watch pace & heart rate zone alerts during every rep",
+          ],
+          secondaryAlt: "Hansons Marathon Method goal time & pace calculator",
+          watchAlt: "Apple Watch native Workout screen showing Repeat 4 intervals",
         },
         {
-          tag: "Pro Plans",
-          title: "Carry a pro marathon\nplan on your wrist",
-          desc: "Hansons and Daniels' plans, 18 weeks of structured training synced straight to your Apple Watch.",
+          step: "03 · Post-Run Insights",
+          title: "Go deeper than splits:\nsee what shifted mid-run",
+          desc: "Review automatic post-run training insights—like late-run negative splits or cardiac drift—and scrub two cursors across 5 synchronized metric tracks.",
+          points: [
+            "Route map, VDOT score, training load, and 9 running dynamics (Power, GCT, Vertical Osc.)",
+            "Auto-detected training insights explaining effort & pacing steadiness",
+            "Dual-cursor Sync Charts lining up Pace, HR, Power, Cadence & Elevation",
+          ],
+          secondaryAlt: "5-track synchronized running charts with dual cursors",
+        },
+        {
+          step: "04 · Always On Glance",
+          title: "Mileage goals & heatmaps\non Home Screen & Watch",
+          desc: "Check weekly bar charts, yearly totals, and 30-day training heatmaps right from iOS widgets—and track kilometers remaining to your weekly goal on your Watch face.",
+          points: [
+            "Weekly, monthly, and yearly mileage widgets in light & clean layouts",
+            "30-day workout heatmap with distance, calories, and average pace",
+            "Apple Watch complications showing live progress toward your weekly goal",
+          ],
+          watchAlt: "Apple Watch face complication showing weekly running progress bar",
+        },
+        {
+          step: "05 · Long-Term Milestones",
+          title: "Every Personal Best.\nEvery pair of running shoes.",
+          desc: "Automatically track all-time and seasonal PRs from 3K to the marathon, while logging mileage, run counts, and lifespan for every pair in your rotation.",
+          points: [
+            "All-time & annual Personal Bests across 3K, 5K, 10K, Half, and Marathon",
+            "Bind specific running shoes to every logged workout",
+            "Track total distance, active days, and favorite rotation pairs",
+          ],
+          secondaryAlt: "Running shoe rotation and mileage tracking list",
         },
       ],
       keyFeatures: "All Features",
-      keyFeaturesSubtitle: "Everything you need to become a better runner",
-      testimonialsTitle: "Loved by Runners",
-      testimonials: [
-        {
-          name: "Sarah K.",
-          tag: "Marathon Runner · 3:42 PR",
-          text: "PaceGuru completely changed how I train. The Apple Watch sync is flawless and the training plans actually work.",
-        },
-        {
-          name: "Marcus L.",
-          tag: "Half Marathon · 1:48 PR",
-          text: "I've tried every running app. PaceGuru is the only one that gives me real actionable data from my Watch.",
-        },
-        {
-          name: "Yuki T.",
-          tag: "5K Runner · 22:30 PR",
-          text: "The AI analysis after each run is incredibly motivating. I love seeing exactly where I can improve.",
-        },
-      ],
-      getStarted: "Start Your Best Run Today",
-      getStartedSubtitle: "Join thousands of runners already training smarter with PaceGuru.",
+      keyFeaturesSubtitle: "Everything inside PaceGuru to train with structure",
+      getStarted: "Make Your Next Run Count",
+      getStartedSubtitle: "Connect Apple Health in seconds—free to download, no account required.",
       contact: "Contact:",
       termsOfService: "Terms of Service",
       privacyPolicy: "Privacy Policy",
@@ -216,68 +250,102 @@ export default async function LocalizedHome({ params }) {
         },
       ],
       features: {
-        sync: { title: "Apple Watch Sync", description: "Instantly import and analyze your running data from your Apple Watch." },
-        tracking: { title: "Run Tracking", description: "Monitor weekly, monthly, and 30-day progress with detailed stats and intuitive charts." },
-        insights: { title: "Performance Insights", description: "Visualize distance, pace, heart rate, and calories burned to spot trends." },
-        training: { title: "Training Plans", description: "Create custom heart rate and pace zones. Sync tailored plans to your Apple Watch." },
-        plan: { title: "Plan, Run, Review", description: "Set goals, track every run, and review your progress to keep improving." },
-        analytics: { title: "Smart Analytics", description: "Get the insights you need to run smarter — whether it's your first 5K or a marathon PR." },
-        tools: { title: "Running Tools", description: "Pace calculator, VDOT calculator, and other essential running tools." },
-        shoes: { title: "Shoe Tracking", description: "Track your running shoes mileage and usage history across every run." },
-        ai: { title: "AI Feedback", description: "Get AI-powered analysis and feedback on every run to improve performance." },
+        sync: { title: "Apple Health & Watch", description: "Reads runs directly from Apple Health with zero extra sensors or third-party logins." },
+        tracking: { title: "Readiness & Fatigue", description: "Monitor cumulative fatigue, HRV trend, and VO2max to balance hard workouts and recovery." },
+        insights: { title: "9 Running Dynamics", description: "Pace, heart rate, cadence, power, stride length, ground contact time, and vertical oscillation." },
+        training: { title: "WorkoutKit Push", description: "Build structured interval sessions and push them straight to Apple Watch Workout." },
+        plan: { title: "Marathon Plans", description: "18-week Hansons and Daniels plans with paces auto-tailored to your finish goal." },
+        analytics: { title: "5-Track Sync Charts", description: "Compare any two moments across pace, heart rate, power, cadence, and elevation simultaneously." },
+        tools: { title: "Free Web Tools", description: "VDOT, Karvonen HR zones, marathon splits, and Hansons schedules ready in your browser." },
+        shoes: { title: "Shoes & Personal Bests", description: "Automatic 3K–Marathon PR detection plus mileage tracking for every pair of shoes." },
+        ai: { title: "Automated Insights & AI", description: "Rule-based post-run diagnostics paired with optional AI training feedback." },
       }
     },
     zh: {
       title: "PaceGuru",
-      heroTagline: "把每一跑，\n跑得更明白。",
-      heroSubtitle: "PaceGuru 帮你把 Apple Watch 里的跑步数据，变成下一次训练该怎么跑的答案。",
+      heroTagline: "给 Apple Watch，\n补上最懂跑步的那一半。",
+      heroSubtitle: "直连 Apple 健康，无需注册账号。从疲劳恢复与心率区间、科学课表一键推表，到五轨联动复盘与桌面小组件，把每一跑练成下一次 PB。",
       heroBadge: "Apple Watch · iPhone",
       downloadApp: "在 App Store 下载",
       freeLabel: "免费下载",
-      statsDownloadsValue: "10K+",
-      statsDownloads: "正在使用的跑者",
-      statsPlansValue: "5+",
-      statsPlans: "训练计划",
-      showcaseTitle: "跑得更久，也跑得更懂",
+      heroMeta: "直连 Apple 健康 · 数据留在本机与 iCloud · 无需注册登录",
+      pillars: [
+        {
+          title: "Apple 健康原生直连",
+          desc: "无需注册账号或迁移设备，直接读取 Apple Watch 跑步记录，数据私有保存在本机与 iCloud。",
+        },
+        {
+          title: "WorkoutKit 一键推表",
+          desc: "可视化编排间歇课与 18 周马拉松计划，直接推入系统「体能训练」，抬腕按配速区间开跑。",
+        },
+        {
+          title: "经典跑步生理学模型",
+          desc: "内置丹尼尔斯 VDOT、Karvonen 储备心率区间与累积疲劳模型，训练负荷一目了然。",
+        },
+      ],
+      showcaseTitle: "覆盖每一次训练的完整闭环",
+      showcaseSubtitle: "从跑前评估身体状态、跑中按课表执行，到跑后深度复盘与长期里程沉淀。",
       showcase: [
         {
-          tag: "配速 × 心率",
-          title: "快慢怎么变，\n心率一眼看懂",
-          desc: "把配速和心率放到同一条时间线上。拖动两个游标，就能找出强度上来的那一段。",
+          step: "01 · 跑前看状态",
+          title: "今天能冲强度，\n还是该轻松恢复？",
+          desc: "把疲劳累积曲线、HRV 与 VO2max 趋势，和 5 档配速/心率区间放到同一屏。出门前先看一眼恢复状态与往年今日，训练更有把握。",
+          points: [
+            "疲劳累积评分与恢复天数预估，避免过度训练",
+            "夜间 HRV 趋势与最大摄氧量（VO2max）变化曲线",
+            "有氧 / 马配 / 阈值 / 间歇 / 速耐 5 档配速与心率区间并排对照",
+          ],
         },
         {
-          tag: "跑步洞察",
-          title: "看见这一跑，\n真正的变化",
-          desc: "详情页会标出值得留意的信号，例如配速稳定时的心率飘高；结合曲线和训练日志，下一次该怎么跑会更清楚。",
+          step: "02 · 跑中跟手表",
+          title: "自定义间歇与马拉松计划，\n直接推上 Apple Watch",
+          desc: "积木式编排热身、间歇与恢复组，或根据目标完赛时间一键生成汉森 / 丹尼尔斯 18 周课表，直接同步到手表原生体能训练界面。",
+          points: [
+            "可视化结构化间歇编排，支持户外/室内跑与重复组设定",
+            "输入马拉松目标时间，自动计算轻松跑、LSD、节奏与间歇配速",
+            "抬腕即看当下训练段与目标配速区间，到段自动提醒",
+          ],
+          secondaryAlt: "汉森马拉松计划目标时间与训练配速设置界面",
+          watchAlt: "Apple Watch 原生体能训练界面显示阈值法特莱克 Repeat 4 组",
         },
         {
-          tag: "训练计划",
-          title: "训练计划，\n抬腕就能开跑",
-          desc: "Hansons、Daniels' 经典计划，18 周训练安排同步到 Apple Watch，照着做就行。",
+          step: "03 · 跑后深复盘",
+          title: "不只是看配速和心率，\n一眼揪出这一跑的拐点",
+          desc: "详尽记录轨迹、VDOT、训练负荷与 9 项高阶跑姿参数，自动提炼「训练洞察」信号，并支持用双游标对比 5 条同步时间线曲线。",
+          points: [
+            "配速、心率、功率、步频、触地时间、垂直振幅等 9 项跑姿全覆盖",
+            "自动识别后程加速、配速稳定性与心率漂移等训练信号",
+            "配速 / 心率 / 功率 / 步频 / 爬升五轨联动图表，双游标精确对比",
+          ],
+          secondaryAlt: "PaceGuru 五轨双游标联动图表对比配速、心率、功率、步频与爬升",
+        },
+        {
+          step: "04 · 日常随手看",
+          title: "桌面小组件与表盘，\n跑量进度抬眼就见",
+          desc: "不用打开 App，在 iPhone 桌面就能看清本周柱状图、本月/年度跑量与 30 天运动热力图；Apple Watch 表盘也能实时显示本周剩余目标。",
+          points: [
+            "周、月、年跑量统计与 30 天热力图 iOS 桌面小组件",
+            "Apple Watch 表盘复杂功能实时提示本周已跑与剩余里程",
+            "纯净浅色卡片设计，与系统桌面和表盘自然融为一体",
+          ],
+          watchAlt: "Apple Watch 表盘显示本周已完成跑量与剩余里程进度条",
+        },
+        {
+          step: "05 · 长期里程沉淀",
+          title: "记住每一次个人最佳，\n也照顾好每一双跑鞋",
+          desc: "自动汇总生涯最佳与各年度最佳成绩，覆盖 3K 到全程马拉松；同时为每双跑鞋关联跑步记录，累积公里数与服役天数一清二楚。",
+          points: [
+            "自动统计生涯最佳与分年度 PR（3K / 5K / 10K / 半马 / 全马）",
+            "支持拍照或上传跑鞋头像，单次跑步直接绑定对应跑鞋",
+            "实时累计每双鞋跑量、使用次数与天数，及时安排轮换",
+          ],
+          secondaryAlt: "PaceGuru 跑鞋管理列表显示每双跑鞋里程与跑步次数",
         },
       ],
       keyFeatures: "全部功能",
-      keyFeaturesSubtitle: "跑得更好，真正用得上的工具",
-      testimonialsTitle: "跑者真实评价",
-      testimonials: [
-        {
-          name: "Sarah K.",
-          tag: "马拉松跑者 · 3:42 个人最好",
-          text: "同步很顺，计划也好跟。PaceGuru 让我终于能把训练坚持下来。",
-        },
-        {
-          name: "Marcus L.",
-          tag: "半程马拉松 · 1:48 个人最好",
-          text: "试过不少跑步 App，PaceGuru 的数据不只好看，还能告诉我下一步怎么练。",
-        },
-        {
-          name: "Yuki T.",
-          tag: "5K 跑者 · 22:30 个人最好",
-          text: "每次跑完看看 AI 分析，就知道今天练到了什么、下次该注意什么。",
-        },
-      ],
-      getStarted: "下一次跑步，跑得更有数",
-      getStartedSubtitle: "用 PaceGuru，把训练安排得更清楚一点。",
+      keyFeaturesSubtitle: "跑得更科学，常用且实在的能力都在这里",
+      getStarted: "把下一次跑步，练成下一次突破",
+      getStartedSubtitle: "直连 Apple 健康即刻开始，免费下载，无需注册账号。",
       contact: "联系我们：",
       termsOfService: "服务条款",
       privacyPolicy: "隐私政策",
@@ -323,68 +391,102 @@ export default async function LocalizedHome({ params }) {
         },
       ],
       features: {
-        sync: { title: "Apple Watch 同步", description: "跑完汇总 Apple Watch 数据，打开就能看。" },
-        tracking: { title: "跑步追踪", description: "把周、月训练量、配速和趋势放在一起，进步看得见。" },
-        insights: { title: "跑步数据", description: "距离、配速、心率和热量放在一张图里，不必来回找数据。" },
-        training: { title: "训练计划", description: "按自己的配速和心率区间安排训练，并同步到 Apple Watch。" },
-        plan: { title: "计划、开跑、复盘", description: "给下一次训练定个目标；跑完回看，再慢慢跑出改变。" },
-        analytics: { title: "训练分析", description: "不管目标是跑完第一个 5K，还是刷新马拉松 PB，都能找到训练方向。" },
-        tools: { title: "跑步工具", description: "配速、VDOT 等常用计算工具，跑前跑后随手查。" },
-        shoes: { title: "跑鞋记录", description: "每双鞋跑了多少、用了多久，心里有数。" },
-        ai: { title: "AI 跑后反馈", description: "跑后给你一份有重点的反馈，不只报数据。" },
+        sync: { title: "Apple 健康直连", description: "无需注册账号，直接同步 Apple Watch 每次训练数据并支持 iCloud。" },
+        tracking: { title: "状态与恢复评估", description: "结合疲劳累积、HRV 与 VO2max，判断今天适合高强度还是恢复跑。" },
+        insights: { title: "9 项跑姿动力学", description: "配速、心率之外，完整呈现功率、步频、步幅、垂直振幅与触地时间。" },
+        training: { title: "WorkoutKit 推表", description: "自由编排间歇与恢复组，一键推入 Apple Watch 原生体能训练。" },
+        plan: { title: "马拉松周期计划", description: "内置汉森与丹尼尔斯 18 周经典计划，按目标成绩自动推算各区配速。" },
+        analytics: { title: "五轨联动图表", description: "双游标同时对照配速、心率、功率、步频与爬升变化细节。" },
+        tools: { title: "免费网页工具", description: "VDOT、储备心率区间、马拉松配速分段与汉森计划，打开浏览器就能算。" },
+        shoes: { title: "PB 与跑鞋追踪", description: "自动沉淀 3K–全马最佳成绩，并精准记录每一双跑鞋的服役里程。" },
+        ai: { title: "训练洞察与 AI", description: "自动标出后程减速或心率漂移信号，并可结合 AI 获取跑后点评。" },
       }
     },
     ja: {
       title: "PaceGuru",
-      heroTagline: "スマートに鍛え、\n速く走ろう。",
-      heroSubtitle: "Apple Watchのオールインワンランニングコンパニオン。簡単に同期・分析してランニング目標を達成。",
+      heroTagline: "Apple Watchに、\n本格的なトレーニング頭脳を。",
+      heroSubtitle: "アカウント登録不要でAppleヘルスケアと直接連携。疲労回復・心拍ゾーン、Apple Watchへのワークアウト同期、5軸連動チャート、ウィジェットまでこれひとつ。",
       heroBadge: "Apple Watch & iPhone対応",
       downloadApp: "App Storeでダウンロード",
       freeLabel: "無料でダウンロード",
-      statsDownloadsValue: "10K+",
-      statsDownloads: "アクティブランナー",
-      statsPlansValue: "5+",
-      statsPlans: "トレーニングプラン",
-      showcaseTitle: "レベルアップに必要なすべて",
+      heroMeta: "Appleヘルスケア直接連携 · データは端末とiCloudに保存 · 登録不要",
+      pillars: [
+        {
+          title: "Appleヘルスケア直接連携",
+          desc: "アカウント登録不要。Apple Watchのラン記録をそのまま読み込み、プライバシーも安全。",
+        },
+        {
+          title: "WorkoutKit直接同期",
+          desc: "カスタムインターバルや18週間マラソンプランを、Apple Watch純正ワークアウトへワンタップ同期。",
+        },
+        {
+          title: "スポーツ科学ベース",
+          desc: "ダニエルズVDOT、カルボーネン心拍予備能、累積疲労モデルで走力を可視化。",
+        },
+      ],
+      showcaseTitle: "トレーニングの全フェーズをひとつに",
+      showcaseSubtitle: "走る前のコンディション確認から、レース中のガイド、ラン後の徹底分析まで。",
       showcase: [
         {
-          tag: "連動チャート",
-          title: "加速のたびに、\n心臓の応えを見る",
-          desc: "ペースと心拍数を1つのタイムラインで完全同期。2本のカーソルで強度が跳ね上がった瞬間を正確に捉える。",
+          step: "01 · ラン前の状態把握",
+          title: "今日は攻めるべき日か、\n休むべき日かがわかる",
+          desc: "累積疲労とリカバリー予測、HRV・VO2maxの推移、さらに5段階のペース／心拍ゾーンを1画面に集約。去年の今日の記録もすぐに振り返れます。",
+          points: [
+            "累積疲労スコアと回復目安でオーバートレーニングを防止",
+            "HRV（心拍変動）とVO2maxの長期トレンド",
+            "5段階のペースゾーン＆心拍ゾーン、去年の今日の比較カード",
+          ],
         },
         {
-          tag: "ランニングインサイト",
-          title: "一回のランで起きた\n変化が見えてくる",
-          desc: "ペースが安定しているのに心拍が上がる、といった見逃したくない変化をハイライト。グラフとトレーニングログを見ながら振り返れます。",
+          step: "02 · ワークアウト同期",
+          title: "インターバルもマラソン計画も、\nそのまま手首のワークアウトへ",
+          desc: "ウォームアップ・疾走・リカバリーを直感的に組み立て、目標タイムから算出したハンソン＆ダニエルズの18週間プランをApple Watch純正アプリへ転送できます。",
+          points: [
+            "屋外・トレッドミル対応の構造化インターバルビルダー",
+            "目標マラソンタイムからEasy / Tempo / Speedペースを自動算出",
+            "Apple Watch純正ワークアウトで目標ペース帯をリアルタイム通知",
+          ],
+          secondaryAlt: "ハンソンマラソンメソッドの目標タイム設定画面",
+          watchAlt: "Apple Watch純正ワークアウトでの閾値リピート表示",
         },
         {
-          tag: "プロのプラン",
-          title: "プロのマラソン計画を\n手首に",
-          desc: "Hansons と Daniels' のメソッド。18週間の構造化されたトレーニングを Apple Watch に自動同期。",
+          step: "03 · ラン後の詳細分析",
+          title: "スプリットだけでは見えない\n走りの変化を掘り下げる",
+          desc: "ルートマップ・VDOT・9項目のランニングダイナミクスに加え、自動生成されるトレーニングインサイトと5軸同期チャートで走り方を立体的に分析します。",
+          points: [
+            "ランニングパワー・接地時間・上下動・ピッチなど9指標を網羅",
+            "ネガティブスプリットや心拍ドリフトなどのシグナルを自動抽出",
+            "ペース・心拍・パワー・ピッチ・標高を2本のカーソルで同時比較",
+          ],
+          secondaryAlt: "5項目を同時表示するシンクチャート",
+        },
+        {
+          step: "04 · ウィジェット＆文字盤",
+          title: "週間走行距離も目標達成も、\nホーム画面と文字盤でひと目",
+          desc: "アプリを開かなくてもiPhoneウィジェットで週間バー・月間累計・30日ヒートマップを確認。Apple Watchの文字盤には今週の残り距離を表示できます。",
+          points: [
+            "週間グラフ・月間／年間走行距離・30日ヒートマップウィジェット",
+            "Apple Watchコンプリケーションで週間目標までの進捗をリアルタイム表示",
+            "視認性の高いクリーンなカードデザイン",
+          ],
+          watchAlt: "週間目標の残り距離を表示するApple Watch文字盤",
+        },
+        {
+          step: "05 · 自己ベスト＆シューズ管理",
+          title: "すべての自己ベストと、\n相棒シューズの走行距離を記録",
+          desc: "3Kからフルマラソンまでの歴代・年別ベストを自動集計。登録したランニングシューズごとの累計距離や使用日数もしっかり管理できます。",
+          points: [
+            "3K・5K・10K・ハーフ・マラソンの生涯PR＆年別ベストを自動更新",
+            "ランごとに使用したランニングシューズをワンタップで紐付け",
+            "シューズごとの累計距離・走行回数・使用日数を一覧管理",
+          ],
+          secondaryAlt: "ランニングシューズ別の累計距離管理画面",
         },
       ],
       keyFeatures: "全機能",
-      keyFeaturesSubtitle: "より良いランナーになるために必要なすべて",
-      testimonialsTitle: "ランナーの声",
-      testimonials: [
-        {
-          name: "Sarah K.",
-          tag: "マラソンランナー · 3:42 自己ベスト",
-          text: "PaceGuruはトレーニング方法を一変させました。Apple Watch同期は完璧で、プランが実際に機能します。",
-        },
-        {
-          name: "Marcus L.",
-          tag: "ハーフマラソン · 1:48 自己ベスト",
-          text: "あらゆるランニングアプリを試しましたが、PaceGuruだけが本当に実行可能なデータを提供してくれます。",
-        },
-        {
-          name: "Yuki T.",
-          tag: "5Kランナー · 22:30 自己ベスト",
-          text: "ランごとのAI分析がとてもモチベーションになります。どこを改善できるか明確にわかります。",
-        },
-      ],
-      getStarted: "今日から最高のランを始めよう",
-      getStartedSubtitle: "すでに何千人ものランナーがPaceGuruでスマートにトレーニングしています。",
+      keyFeaturesSubtitle: "より速く・長く走るために必要な機能を凝縮",
+      getStarted: "次のランを、自己ベストへの一歩に",
+      getStartedSubtitle: "Appleヘルスケアと数秒で連携。無料ダウンロード、アカウント登録不要。",
       contact: "お問い合わせ：",
       termsOfService: "利用規約",
       privacyPolicy: "プライバシーポリシー",
@@ -430,15 +532,15 @@ export default async function LocalizedHome({ params }) {
         },
       ],
       features: {
-        sync: { title: "Apple Watch同期", description: "Apple Watchのランニングデータを即座にインポートして分析。" },
-        tracking: { title: "ラン追跡", description: "詳細な統計と直感的なチャートで週次・月次の進捗を監視。" },
-        insights: { title: "パフォーマンス洞察", description: "距離・ペース・心拍数・消費カロリーを可視化。" },
-        training: { title: "トレーニングプラン", description: "カスタム心拍ゾーンを作成し、Apple Watchに直接同期。" },
-        plan: { title: "計画、ラン、レビュー", description: "目標設定・追跡・レビューで継続的に改善。" },
-        analytics: { title: "スマート分析", description: "初めての5KでもマラソンPRでも、必要な洞察を取得。" },
-        tools: { title: "ランニングツール", description: "ペース計算機・VDOT計算機などのツールを提供。" },
-        shoes: { title: "シューズ記録", description: "ランニングシューズの走行距離と使用履歴を追跡。" },
-        ai: { title: "AIフィードバック", description: "毎回のランニングにAIが個別フィードバックを提供。" },
+        sync: { title: "Appleヘルスケア連携", description: "アカウント登録不要でApple Watchのランデータをそのまま取り込み。" },
+        tracking: { title: "疲労＆コンディション", description: "累積疲労・HRV・VO2maxから、追い込む日と回復の日を正確に判断。" },
+        insights: { title: "9つのランニング指標", description: "ペースと心拍に加え、パワー・接地時間・上下動・ストライドを可視化。" },
+        training: { title: "WorkoutKit同期", description: "インターバルや段階的ワークアウトをApple Watch純正アプリに直接送信。" },
+        plan: { title: "マラソン計画", description: "目標タイムに合わせて自動調整される18週間のハンソン／ダニエルズ計画。" },
+        analytics: { title: "5軸シンクチャート", description: "ペース・心拍・パワー・ピッチ・標高を2本カーソルで精密に比較。" },
+        tools: { title: "無料Webツール", description: "VDOT・心拍ゾーン・ペース表・ハンソンプランをブラウザですぐ計算。" },
+        shoes: { title: "PR＆シューズ記録", description: "3K〜マラソンの自己ベスト自動集計と、シューズごとの寿命管理。" },
+        ai: { title: "インサイト＆AI解説", description: "ランごとの特徴的なシグナル抽出とAIによる個別フィードバック。" },
       }
     }
   };
@@ -622,6 +724,7 @@ export default async function LocalizedHome({ params }) {
                   <AppStoreButton size="lg" label={t.downloadApp} locale={locale} placement="hero" />
                   <span className="text-gray-500 text-sm">{t.freeLabel}</span>
                 </div>
+                <p className="text-xs text-gray-500 mt-4">{t.heroMeta}</p>
               </div>
 
               {/* Right – phone mockup */}
@@ -640,63 +743,90 @@ export default async function LocalizedHome({ params }) {
           </div>
         </section>
 
-        {/* ── STATS BANNER ── */}
+        {/* ── VALUE PILLARS ── */}
         <section className="border-y border-white/10 bg-white/5">
-          <div className="max-w-2xl mx-auto px-6 py-10 grid grid-cols-2 gap-8 text-center">
-            <div>
-              <div className="text-3xl sm:text-4xl font-black text-white mb-1">{t.statsDownloadsValue}</div>
-              <div className="text-sm text-gray-400">{t.statsDownloads}</div>
-            </div>
-            <div>
-              <div className="text-3xl sm:text-4xl font-black text-white mb-1">{t.statsPlansValue}</div>
-              <div className="text-sm text-gray-400">{t.statsPlans}</div>
-            </div>
+          <div className="max-w-5xl mx-auto px-6 py-10 grid sm:grid-cols-3 gap-6">
+            {t.pillars.map((pillar, i) => (
+              <div key={i} className="flex items-start gap-3.5">
+                <div className="w-8 h-8 rounded-lg bg-[#8172AD]/20 border border-[#8172AD]/30 flex items-center justify-center text-[#b9addc] font-bold text-xs flex-shrink-0 mt-0.5">
+                  0{i + 1}
+                </div>
+                <div>
+                  <div className="text-white font-bold text-sm mb-1">{pillar.title}</div>
+                  <p className="text-xs text-gray-400 leading-relaxed">{pillar.desc}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </section>
 
         {/* ── FEATURE SHOWCASE ── */}
-        <section className="py-24 px-6">
+        <section className="py-24 px-6 overflow-x-clip">
           <div className="max-w-6xl mx-auto">
-            <h2 className="text-3xl sm:text-4xl font-black text-white text-center mb-20">
-              {t.showcaseTitle}
-            </h2>
+            <div className="text-center mb-20">
+              <h2 className="text-3xl sm:text-4xl font-black text-white mb-4">
+                {t.showcaseTitle}
+              </h2>
+              <p className="text-gray-400 text-lg max-w-2xl mx-auto">
+                {t.showcaseSubtitle}
+              </p>
+            </div>
 
-            <div className="space-y-28">
+            <div className="space-y-28 sm:space-y-32">
               {(() => {
-                // showcase 三项顺序固定：Sync Charts / Run Insights / Pro Plans
-                const shotKeys = ['sync', 'analytics', 'training'];
-                // 只有 Pro Plans（training）旁边叠加 Apple Watch
-                return t.showcase.map((item, i) => {
-                  return (
-                  <div
-                    key={i}
-                    className={`grid lg:grid-cols-2 gap-12 lg:gap-20 items-center ${i % 2 === 1 ? 'lg:grid-flow-dense' : ''}`}
-                  >
-                    {/* Text */}
-                    <div className={i % 2 === 1 ? 'lg:col-start-2' : ''}>
-                      <div className="inline-block bg-[#8172AD]/20 text-[#8172AD] border border-[#8172AD]/30 rounded-full px-3 py-1 text-xs font-semibold mb-6 uppercase tracking-wider">
-                        {item.tag}
-                      </div>
-                      <h3 className="text-3xl sm:text-4xl font-black text-white leading-tight mb-6 whitespace-pre-line">
-                        {item.title}
-                      </h3>
-                      <p className="text-gray-400 text-lg leading-relaxed">
-                        {item.desc}
-                      </p>
-                    </div>
+                const showcaseVisuals = [
+                  { primary: 'readiness' },
+                  { primary: 'workout-builder', secondary: 'hanson-plan', secondaryPosition: 'left', watch: 'training-watch' },
+                  { primary: 'analytics', secondary: 'sync', secondaryPosition: 'right' },
+                  { primary: 'widgets', watch: 'widgets-watch' },
+                  { primary: 'records', secondary: 'shoes', secondaryPosition: 'left' },
+                ];
 
-                    {/* Mockup */}
-                    <div className={`flex justify-center ${i % 2 === 1 ? 'lg:col-start-1 lg:row-start-1' : ''}`}>
-                      <PhoneMockup
-                        src={screenshotPath(locale, shotKeys[i])}
-                        alt={`${item.title}`}
-                        label={item.tag}
-                        watchSrc={shotKeys[i] === 'training' ? screenshotPath(locale, 'training-watch') : undefined}
-                        watchAlt={`${item.title} – Apple Watch`}
-                        watchLabel={item.tag}
-                      />
+                return t.showcase.map((item, i) => {
+                  const visual = showcaseVisuals[i];
+                  return (
+                    <div
+                      key={i}
+                      className={`grid lg:grid-cols-2 gap-12 lg:gap-16 items-center ${i % 2 === 1 ? 'lg:grid-flow-dense' : ''}`}
+                    >
+                      {/* Text */}
+                      <div className={i % 2 === 1 ? 'lg:col-start-2' : ''}>
+                        <div className="inline-block bg-[#8172AD]/20 text-[#b9addc] border border-[#8172AD]/30 rounded-full px-3 py-1 text-xs font-semibold mb-5 uppercase tracking-wider">
+                          {item.step}
+                        </div>
+                        <h3 className="text-3xl sm:text-4xl font-black text-white leading-tight mb-5 whitespace-pre-line">
+                          {item.title}
+                        </h3>
+                        <p className="text-gray-400 text-lg leading-relaxed mb-6">
+                          {item.desc}
+                        </p>
+                        <ul className="space-y-2.5">
+                          {item.points.map((point, j) => (
+                            <li key={j} className="flex items-start gap-2.5 text-sm text-gray-300">
+                              <svg className="w-4 h-4 text-[#8172AD] flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                              </svg>
+                              <span>{point}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      {/* Mockup */}
+                      <div className={`flex justify-center ${i % 2 === 1 ? 'lg:col-start-1 lg:row-start-1' : ''}`}>
+                        <PhoneMockup
+                          src={screenshotPath(locale, visual.primary)}
+                          alt={item.title}
+                          label={item.step}
+                          secondarySrc={visual.secondary ? screenshotPath(locale, visual.secondary) : undefined}
+                          secondaryAlt={item.secondaryAlt || item.title}
+                          secondaryPosition={visual.secondaryPosition}
+                          watchSrc={visual.watch ? screenshotPath(locale, visual.watch) : undefined}
+                          watchAlt={item.watchAlt || `${item.title} – Apple Watch`}
+                          watchLabel="Apple Watch"
+                        />
+                      </div>
                     </div>
-                  </div>
                   );
                 });
               })()}
@@ -797,31 +927,6 @@ export default async function LocalizedHome({ params }) {
                   </Link>
                 );
               })}
-            </div>
-          </div>
-        </section>
-
-        {/* ── TESTIMONIALS ── */}
-        <section className="py-20 px-6">
-          <div className="max-w-5xl mx-auto">
-            <h2 className="text-3xl sm:text-4xl font-black text-white text-center mb-14">{t.testimonialsTitle}</h2>
-            <div className="grid sm:grid-cols-3 gap-6">
-              {t.testimonials.map((review, i) => (
-                <div key={i} className="bg-white/5 border border-white/10 rounded-2xl p-6">
-                  <div className="flex gap-0.5 mb-4">
-                    {[...Array(5)].map((_, j) => (
-                      <svg key={j} className="w-4 h-4 text-[#8172AD]" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                      </svg>
-                    ))}
-                  </div>
-                  <p className="text-gray-300 text-sm leading-relaxed mb-5">&ldquo;{review.text}&rdquo;</p>
-                  <div>
-                    <div className="font-semibold text-white text-sm">{review.name}</div>
-                    <div className="text-[#8172AD] text-xs mt-0.5">{review.tag}</div>
-                  </div>
-                </div>
-              ))}
             </div>
           </div>
         </section>
