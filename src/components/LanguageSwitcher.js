@@ -21,6 +21,10 @@ export default function LanguageSwitcher({ availableLocales = SUPPORTED_LOCALES 
 
   const buildNewUrl = (locale) => {
     const pathParts = pathname.split('/').filter(Boolean);
+    if (pathParts[0] === 'tools' && pathParts.length >= 2) {
+      return `/tools/${pathParts[1]}/${locale}`;
+    }
+
     if ((pathParts[0] === 'blog' || pathParts[0] === 'about') && SUPPORTED_LOCALES.includes(pathParts[1])) {
       const remainingPath = pathParts.slice(2).join('/');
       return `/${pathParts[0]}/${locale}${remainingPath ? `/${remainingPath}` : ''}`;

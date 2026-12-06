@@ -176,6 +176,45 @@ export default async function LocalizedHome({ params }) {
       privacyPolicy: "Privacy Policy",
       blog: "Blog",
       about: "About",
+      navTools: "Tools",
+      freeToolsBadge: "Free Web Tools",
+      freeToolsTitle: "Free Running Calculators & Plans",
+      freeToolsSubtitle: "Instant, no-login tools powered by the same training math inside PaceGuru.",
+      freeToolsCta: "Open Tool",
+      freeTools: [
+        {
+          key: "hr",
+          title: "Heart Rate Zone Calculator",
+          tag: "Karvonen · 5 Zones",
+          description: "Calculate 5 training zones from Max HR and Resting HR using the Karvonen heart rate reserve method.",
+          href: `/tools/heart-rate-zones/${locale}`,
+          external: false,
+        },
+        {
+          key: "pace",
+          title: "Marathon Pace Split Table",
+          tag: "5K – Marathon · Print",
+          description: "Build even or negative-split pacing charts for 5K, 10K, Half, and Full Marathon with printable pace bands.",
+          href: `/tools/marathon-pace-splits/${locale}`,
+          external: false,
+        },
+        {
+          key: "vdot",
+          title: "VDOT Running Calculator",
+          tag: "Jack Daniels VDOT",
+          description: "Estimate your VDOT fitness score, equivalent race times, and E/M/T/I/R training paces.",
+          href: "https://vdot.paceguru.app/en",
+          external: true,
+        },
+        {
+          key: "hanson",
+          title: "Hansons Marathon Plan",
+          tag: "18-Week Schedule",
+          description: "Explore the classic 18-week Hansons Marathon Method training schedule and mileage progression.",
+          href: "/plans/hanson?lang=en",
+          external: true,
+        },
+      ],
       features: {
         sync: { title: "Apple Watch Sync", description: "Instantly import and analyze your running data from your Apple Watch." },
         tracking: { title: "Run Tracking", description: "Monitor weekly, monthly, and 30-day progress with detailed stats and intuitive charts." },
@@ -244,6 +283,45 @@ export default async function LocalizedHome({ params }) {
       privacyPolicy: "隐私政策",
       blog: "博客",
       about: "关于",
+      navTools: "免费工具",
+      freeToolsBadge: "免费网页工具",
+      freeToolsTitle: "免费跑步工具箱",
+      freeToolsSubtitle: "打开即用、无需登录，与 PaceGuru App 同源的科学训练算法。",
+      freeToolsCta: "立即使用",
+      freeTools: [
+        {
+          key: "hr",
+          title: "心率区间计算器",
+          tag: "储备心率 · 5 区间",
+          description: "基于最大心率与静息心率，按 Karvonen 储备心率法计算 5 大训练区间，与 PaceGuru 算法一致。",
+          href: `/tools/heart-rate-zones/${locale}`,
+          external: false,
+        },
+        {
+          key: "pace",
+          title: "马拉松配速分段表",
+          tag: "5K–全马 · 可打印",
+          description: "输入目标完赛时间，一键生成 5K/10K/半马/全马匀速或负分段每公里配速表，支持打印手环。",
+          href: `/tools/marathon-pace-splits/${locale}`,
+          external: false,
+        },
+        {
+          key: "vdot",
+          title: "VDOT 跑力计算器",
+          tag: "丹尼尔斯 VDOT",
+          description: "基于丹尼尔斯跑步方程式，测算你的 VDOT 跑力值、等效完赛成绩与 E/M/T/I/R 训练配速。",
+          href: "https://vdot.paceguru.app/",
+          external: true,
+        },
+        {
+          key: "hanson",
+          title: "汉森马拉松计划",
+          tag: "18 周训练课表",
+          description: "在线查看经典的 18 周汉森马拉松训练法完整课表，掌握累积疲劳训练节奏。",
+          href: "/plans/hanson?lang=zh",
+          external: true,
+        },
+      ],
       features: {
         sync: { title: "Apple Watch 同步", description: "跑完汇总 Apple Watch 数据，打开就能看。" },
         tracking: { title: "跑步追踪", description: "把周、月训练量、配速和趋势放在一起，进步看得见。" },
@@ -312,6 +390,45 @@ export default async function LocalizedHome({ params }) {
       privacyPolicy: "プライバシーポリシー",
       blog: "ブログ",
       about: "About",
+      navTools: "ツール",
+      freeToolsBadge: "無料Webツール",
+      freeToolsTitle: "無料のランニング計算ツール",
+      freeToolsSubtitle: "ログイン不要ですぐ使える、PaceGuruアプリと同じ理論ベースのトレーニングツール。",
+      freeToolsCta: "使ってみる",
+      freeTools: [
+        {
+          key: "hr",
+          title: "心拍数ゾーン計算機",
+          tag: "カルボーネン · 5ゾーン",
+          description: "最大心拍数と安静時心拍数から、カルボーネン法で5段階のトレーニング心拍ゾーンを算出。",
+          href: `/tools/heart-rate-zones/${locale}`,
+          external: false,
+        },
+        {
+          key: "pace",
+          title: "マラソンペース表",
+          tag: "5K〜フル · 印刷対応",
+          description: "目標タイムから5K・10K・ハーフ・フルのイーブン／ネガティブスプリット表を作成・印刷。",
+          href: `/tools/marathon-pace-splits/${locale}`,
+          external: false,
+        },
+        {
+          key: "vdot",
+          title: "VDOT 計算機",
+          tag: "ダニエルズ VDOT",
+          description: "ジャック・ダニエルズ理論でVDOT値・予想レースタイム・E/M/T/I/Rトレーニングペースを算出。",
+          href: "https://vdot.paceguru.app/ja",
+          external: true,
+        },
+        {
+          key: "hanson",
+          title: "ハンソン・マラソン計画",
+          tag: "18週間プラン",
+          description: "定番の18週間ハンソン・マラソンメソッドのトレーニングスケジュールを確認できます。",
+          href: "/plans/hanson?lang=en",
+          external: true,
+        },
+      ],
       features: {
         sync: { title: "Apple Watch同期", description: "Apple Watchのランニングデータを即座にインポートして分析。" },
         tracking: { title: "ラン追跡", description: "詳細な統計と直感的なチャートで週次・月次の進捗を監視。" },
@@ -430,6 +547,29 @@ export default async function LocalizedHome({ params }) {
 
   const featureKeys = ['sync', 'tracking', 'insights', 'training', 'plan', 'analytics', 'tools', 'shoes', 'ai'];
 
+  const freeToolIcons = {
+    hr: (
+      <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+      </svg>
+    ),
+    pace: (
+      <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42A8.962 8.962 0 0012 4c-4.97 0-9 4.03-9 9s4.02 9 9 9a8.994 8.994 0 007.03-14.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z" />
+      </svg>
+    ),
+    vdot: (
+      <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z" />
+      </svg>
+    ),
+    hanson: (
+      <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 002 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z" />
+      </svg>
+    ),
+  };
+
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-white">
       {/* Structured Data */}
@@ -441,6 +581,9 @@ export default async function LocalizedHome({ params }) {
       {/* Navigation */}
       <nav className="absolute top-0 right-0 p-6 z-10">
         <div className="flex gap-6 items-center">
+          <a href="#free-tools" className="text-gray-400 hover:text-white font-medium transition-colors text-sm">
+            {t.navTools}
+          </a>
           <Link href={`/blog/${locale}`} className="text-gray-400 hover:text-white font-medium transition-colors text-sm">
             {t.blog}
           </Link>
@@ -570,15 +713,90 @@ export default async function LocalizedHome({ params }) {
             </div>
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {featureKeys.map((key, i) => (
-                <div key={key} className="bg-white/5 border border-white/10 rounded-2xl p-6 hover:border-[#8172AD]/50 hover:bg-[#8172AD]/5 transition-all group">
-                  <div className="w-10 h-10 bg-[#8172AD]/20 rounded-xl flex items-center justify-center mb-4 text-[#8172AD] group-hover:bg-[#8172AD]/30 transition-colors">
-                    {featureIcons[i]}
+              {featureKeys.map((key, i) => {
+                const cardBody = (
+                  <>
+                    <div className="w-10 h-10 bg-[#8172AD]/20 rounded-xl flex items-center justify-center mb-4 text-[#8172AD] group-hover:bg-[#8172AD]/30 transition-colors">
+                      {featureIcons[i]}
+                    </div>
+                    <h3 className="font-bold text-white mb-2">{t.features[key].title}</h3>
+                    <p className="text-gray-400 text-sm leading-relaxed">{t.features[key].description}</p>
+                    {key === 'tools' && (
+                      <span className="text-[#8172AD] text-xs font-semibold mt-3 inline-block">
+                        {t.freeToolsCta} →
+                      </span>
+                    )}
+                  </>
+                );
+                if (key === 'tools') {
+                  return (
+                    <a
+                      key={key}
+                      href="#free-tools"
+                      className="block bg-white/5 border border-white/10 rounded-2xl p-6 hover:border-[#8172AD]/50 hover:bg-[#8172AD]/5 transition-all group"
+                    >
+                      {cardBody}
+                    </a>
+                  );
+                }
+                return (
+                  <div key={key} className="bg-white/5 border border-white/10 rounded-2xl p-6 hover:border-[#8172AD]/50 hover:bg-[#8172AD]/5 transition-all group">
+                    {cardBody}
                   </div>
-                  <h3 className="font-bold text-white mb-2">{t.features[key].title}</h3>
-                  <p className="text-gray-400 text-sm leading-relaxed">{t.features[key].description}</p>
-                </div>
-              ))}
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* ── FREE RUNNING TOOLS ── */}
+        <section id="free-tools" className="py-20 px-6 border-b border-white/10 scroll-mt-16">
+          <div className="max-w-5xl mx-auto">
+            <div className="text-center mb-12">
+              <div className="inline-block bg-[#8172AD]/20 text-[#8172AD] border border-[#8172AD]/30 rounded-full px-3 py-1 text-xs font-semibold mb-4 uppercase tracking-wider">
+                {t.freeToolsBadge}
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-black text-white mb-3">{t.freeToolsTitle}</h2>
+              <p className="text-gray-400 text-lg max-w-2xl mx-auto">{t.freeToolsSubtitle}</p>
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-5">
+              {t.freeTools.map((tool) => {
+                const cardClassName = "bg-white/5 border border-white/10 rounded-2xl p-6 hover:border-[#8172AD]/60 hover:bg-[#8172AD]/10 transition-all group flex flex-col justify-between";
+                const cardContent = (
+                  <>
+                    <div>
+                      <div className="flex items-center justify-between gap-3 mb-4">
+                        <div className="w-10 h-10 bg-[#8172AD]/20 rounded-xl flex items-center justify-center text-[#8172AD] group-hover:bg-[#8172AD]/30 transition-colors">
+                          {freeToolIcons[tool.key]}
+                        </div>
+                        <span className="text-xs font-medium text-[#b9addc] bg-[#8172AD]/15 border border-[#8172AD]/30 rounded-full px-3 py-1">
+                          {tool.tag}
+                        </span>
+                      </div>
+                      <h3 className="font-bold text-lg text-white mb-2 group-hover:text-[#d8cff5] transition-colors">
+                        {tool.title}
+                      </h3>
+                      <p className="text-gray-400 text-sm leading-relaxed">
+                        {tool.description}
+                      </p>
+                    </div>
+                    <div className="mt-5 text-[#8172AD] group-hover:text-purple-300 text-sm font-semibold transition-colors">
+                      {t.freeToolsCta} →
+                    </div>
+                  </>
+                );
+
+                return tool.external ? (
+                  <a key={tool.key} href={tool.href} className={cardClassName}>
+                    {cardContent}
+                  </a>
+                ) : (
+                  <Link key={tool.key} href={tool.href} className={cardClassName}>
+                    {cardContent}
+                  </Link>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -718,6 +936,12 @@ export default async function LocalizedHome({ params }) {
               <a href={locale === 'zh' ? 'https://vdot.paceguru.app/' : `https://vdot.paceguru.app/${locale}`} className="hover:text-gray-300 transition-colors">
                 {locale === 'zh' ? 'VDOT 计算器' : locale === 'ja' ? 'VDOT計算機' : 'VDOT Calculator'}
               </a>
+              <Link href={`/tools/heart-rate-zones/${locale}`} className="hover:text-gray-300 transition-colors">
+                {locale === 'zh' ? '心率区间计算器' : locale === 'ja' ? '心拍数ゾーン計算機' : 'HR Zone Calculator'}
+              </Link>
+              <Link href={`/tools/marathon-pace-splits/${locale}`} className="hover:text-gray-300 transition-colors">
+                {locale === 'zh' ? '马拉松配速表' : locale === 'ja' ? 'マラソンペース表' : 'Marathon Pace Chart'}
+              </Link>
               <a href={`/plans/hanson?lang=${locale === 'zh' ? 'zh' : 'en'}`} className="hover:text-gray-300 transition-colors">
                 {locale === 'zh' ? '汉森马拉松计划' : locale === 'ja' ? 'ハンソン・マラソン計画' : 'Hansons Marathon Plan'}
               </a>

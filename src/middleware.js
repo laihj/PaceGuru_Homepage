@@ -2,7 +2,13 @@ import { NextResponse } from 'next/server';
 
 const SUPPORTED_LOCALES = ['en', 'zh', 'ja'];
 // 不带语言前缀的入口页，按语言偏好 307 到对应语言版本
-const LOCALIZABLE_PATHS = new Set(['/', '/about', '/blog']);
+const LOCALIZABLE_PATHS = new Set([
+  '/',
+  '/about',
+  '/blog',
+  '/tools/heart-rate-zones',
+  '/tools/marathon-pace-splits',
+]);
 
 // 语言优先级：用户手动选过的 cookie > Accept-Language > 英文
 function pickLocale(request) {

@@ -120,6 +120,11 @@ export function buildLocalizedUrl(path, locale) {
 export function extractLocaleFromPath(pathname) {
   const pathParts = pathname.split('/').filter(Boolean);
   
+  // 处理 /tools/<slug>/<locale> 格式
+  if (pathParts.length >= 3 && pathParts[0] === 'tools' && SUPPORTED_LOCALES.includes(pathParts[2])) {
+    return pathParts[2];
+  }
+
   // 处理 /blog/locale 和 /about/locale 格式
   if (pathParts.length >= 2) {
     if ((pathParts[0] === 'blog' || pathParts[0] === 'about') && SUPPORTED_LOCALES.includes(pathParts[1])) {

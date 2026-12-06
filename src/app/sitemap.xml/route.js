@@ -102,6 +102,15 @@ export async function GET() {
     'x-default': `${baseUrl}/plans/hanson?lang=en`,
   });
 
+  // 免费跑步 SEO 工具（心率区间计算器 / 马拉松配速分段表）
+  const today = new Date().toISOString().split('T')[0];
+  for (const toolSlug of ['heart-rate-zones', 'marathon-pace-splits']) {
+    const toolAlternates = alternatesFor(locale => `${baseUrl}/tools/${toolSlug}/${locale}`);
+    locales.forEach(locale => {
+      addUrl(`${baseUrl}/tools/${toolSlug}/${locale}`, today, 'monthly', '0.9', toolAlternates);
+    });
+  }
+
   sitemap += '</urlset>';
   
   return new Response(sitemap, {
