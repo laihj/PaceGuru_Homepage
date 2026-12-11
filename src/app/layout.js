@@ -113,6 +113,19 @@ export default function RootLayout({ children }) {
             `,
           }}
         />
+        {/* A7s analytics */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.a7s=window.a7s||function(){(window.a7s.q=window.a7s.q||[]).push(arguments)};`,
+          }}
+        />
+        <script
+          defer
+          data-site="s_v60d6ncc"
+          data-scroll-depth
+          data-outbound-links
+          src="https://a7s.ai/js/a7s.js"
+        ></script>
         {/* umami.is analytics */}
         <script 
           defer 
