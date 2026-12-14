@@ -122,7 +122,7 @@ export default async function LocalizedHome({ params }) {
   const texts = {
     en: {
       title: "PaceGuru",
-      heroTagline: "The Training Brain\nYour Apple Watch Deserves.",
+      heroTagline: "The Training Brain\nYour Apple\u00A0Watch Deserves.",
       heroSubtitle: "Garmin-grade training load, structured workouts synced natively to Apple Watch, and deep post-run insights—built for Apple Health with zero extra hardware.",
       heroBadge: "Apple Watch & iPhone",
       downloadApp: "Download on App Store",
@@ -263,7 +263,7 @@ export default async function LocalizedHome({ params }) {
     },
     zh: {
       title: "PaceGuru",
-      heroTagline: "给 Apple Watch，\n补上最懂跑步的那一半。",
+      heroTagline: "给 Apple\u00A0Watch，\n补上最懂跑步的那一半。",
       heroSubtitle: "直连 Apple 健康，无需注册账号。从疲劳恢复与心率区间、科学课表一键推表，到五轨联动复盘与桌面小组件，把每一跑练成下一次 PB。",
       heroBadge: "Apple Watch · iPhone",
       downloadApp: "在 App Store 下载",
@@ -298,7 +298,7 @@ export default async function LocalizedHome({ params }) {
         },
         {
           step: "02 · 跑中跟手表",
-          title: "自定义间歇与马拉松计划，\n直接推上 Apple Watch",
+          title: "自定义间歇与马拉松计划，\n直接推上 Apple\u00A0Watch",
           desc: "积木式编排热身、间歇与恢复组，或根据目标完赛时间一键生成汉森 / 丹尼尔斯 18 周课表，直接同步到手表原生体能训练界面。",
           points: [
             "可视化结构化间歇编排，支持户外/室内跑与重复组设定",
@@ -404,7 +404,7 @@ export default async function LocalizedHome({ params }) {
     },
     ja: {
       title: "PaceGuru",
-      heroTagline: "Apple Watchに、\n本格的なトレーニング頭脳を。",
+      heroTagline: "Apple\u00A0Watchに、\n本格的なトレーニング頭脳を。",
       heroSubtitle: "アカウント登録不要でAppleヘルスケアと直接連携。疲労回復・心拍ゾーン、Apple Watchへのワークアウト同期、5軸連動チャート、ウィジェットまでこれひとつ。",
       heroBadge: "Apple Watch & iPhone対応",
       downloadApp: "App Storeでダウンロード",
@@ -546,6 +546,13 @@ export default async function LocalizedHome({ params }) {
   };
 
   const t = texts[locale] || texts.en;
+
+  const heroHeadingClasses = {
+    zh: 'text-[2.125rem] sm:text-5xl lg:text-5xl xl:text-[3.5rem] leading-[1.28] tracking-[0.03em]',
+    ja: 'text-[2rem] sm:text-[2.75rem] lg:text-[2.75rem] xl:text-5xl leading-[1.28] tracking-[0.02em]',
+    en: 'text-5xl sm:text-6xl lg:text-6xl xl:text-7xl leading-[1.08] tracking-tight',
+  };
+  const heroHeadingClass = heroHeadingClasses[locale] || heroHeadingClasses.en;
 
   const schemaData = {
     en: {
@@ -704,7 +711,7 @@ export default async function LocalizedHome({ params }) {
           <div className="absolute top-1/3 right-1/4 w-[400px] h-[400px] bg-indigo-600/10 rounded-full blur-[100px] pointer-events-none" />
 
           <div className="relative max-w-6xl mx-auto px-6 pt-24 pb-16 w-full">
-            <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <div className="grid lg:grid-cols-[minmax(0,1fr)_340px] gap-12 lg:gap-14 items-center">
               {/* Left */}
               <div>
                 <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-8 text-sm text-gray-300">
@@ -712,11 +719,11 @@ export default async function LocalizedHome({ params }) {
                   {t.heroBadge}
                 </div>
 
-                <h1 className="text-5xl sm:text-6xl lg:text-7xl font-black text-white leading-[1.05] tracking-tight mb-6 whitespace-pre-line font-[family-name:var(--font-geist-sans)]">
+                <h1 className={`${heroHeadingClass} font-black text-white mb-6 whitespace-pre-line font-[family-name:var(--font-geist-sans)]`}>
                   {t.heroTagline}
                 </h1>
 
-                <p className="text-lg sm:text-xl text-gray-400 mb-10 leading-relaxed max-w-lg">
+                <p className="text-lg sm:text-xl text-gray-400 mb-10 leading-relaxed max-w-xl">
                   {t.heroSubtitle}
                 </p>
 
@@ -728,7 +735,7 @@ export default async function LocalizedHome({ params }) {
               </div>
 
               {/* Right – phone mockup */}
-              <div className="flex justify-center lg:justify-end">
+              <div className="flex justify-center lg:justify-end lg:pr-6">
                 <PhoneMockup
                   src={screenshotPath(locale, 'home')}
                   alt={t.heroTagline}
@@ -794,7 +801,7 @@ export default async function LocalizedHome({ params }) {
                         <div className="inline-block bg-[#8172AD]/20 text-[#b9addc] border border-[#8172AD]/30 rounded-full px-3 py-1 text-xs font-semibold mb-5 uppercase tracking-wider">
                           {item.step}
                         </div>
-                        <h3 className="text-3xl sm:text-4xl font-black text-white leading-tight mb-5 whitespace-pre-line">
+                        <h3 className={`text-3xl sm:text-4xl font-black text-white mb-5 whitespace-pre-line ${locale === 'en' ? 'leading-tight tracking-tight' : 'leading-[1.32] tracking-[0.02em]'}`}>
                           {item.title}
                         </h3>
                         <p className="text-gray-400 text-lg leading-relaxed mb-6">
