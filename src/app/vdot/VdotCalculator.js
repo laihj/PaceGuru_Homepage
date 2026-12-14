@@ -167,7 +167,7 @@ export default function VdotCalculator({ locale = DEFAULT_VDOT_LOCALE }) {
                 <div className={`${styles.predictionRow} ${prediction.key === selectedKey ? styles.currentRace : ''}`} key={prediction.key} role="row">
                   <span role="cell">{copy.distances[prediction.key]}{prediction.key === selectedKey && <em>{copy.currentInput}</em>}</span>
                   <strong role="cell">{formatDuration(prediction.finishTime)}</strong>
-                  <span role="cell">{formatPace(prediction.pace)}</span>
+                  <span role="cell">{formatPace(prediction.pace, copy.paceUnit)}</span>
                 </div>
               ))}
             </div>
@@ -195,6 +195,31 @@ export default function VdotCalculator({ locale = DEFAULT_VDOT_LOCALE }) {
           <h2>{copy.guidanceTitle}</h2>
           <p>{copy.guidanceDescription}</p>
           <a href={copy.articleUrl}>{copy.articleLink} <span>→</span></a>
+        </section>
+
+        <section className={styles.faqSection} aria-labelledby="vdot-faq-title">
+          <p className={styles.eyebrow}>{copy.faqEyebrow}</p>
+          <h2 id="vdot-faq-title">{copy.faqTitle}</h2>
+          <div className={styles.faqList}>
+            {copy.faqs.map((faq) => (
+              <div className={styles.faqItem} key={faq.q}>
+                <h3>{faq.q}</h3>
+                <p>{faq.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className={styles.relatedSection} aria-labelledby="vdot-related-title">
+          <h2 id="vdot-related-title">{copy.relatedTitle}</h2>
+          <div className={styles.relatedGrid}>
+            {copy.relatedTools.map((tool) => (
+              <a className={styles.relatedCard} href={tool.href} key={tool.href}>
+                <strong>{tool.title}</strong>
+                <span>{tool.desc}</span>
+              </a>
+            ))}
+          </div>
         </section>
 
         <footer className={styles.footer}>

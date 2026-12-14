@@ -85,6 +85,6 @@ export function formatDuration(seconds) {
     : `${minutes}:${String(remainingSeconds).padStart(2, '0')}`;
 }
 
-export function formatPace(secondsPerKm) {
-  return `${formatDuration(secondsPerKm)} /公里`;
+export function formatPace(secondsPerKm, unit = '/公里') {
+  return `${formatDuration(secondsPerKm)} ${unit}`;
 }

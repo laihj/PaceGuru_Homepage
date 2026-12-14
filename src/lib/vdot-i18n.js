@@ -43,6 +43,33 @@ const copies = {
     appCtaButton: '在 App Store 免费下载 PaceGuru',
     footerNote: '计算在本页完成，不需要登录。',
     footerLink: 'PaceGuru 跑步训练与分析',
+    paceUnit: '/公里',
+    faqEyebrow: '常见问题',
+    faqTitle: '关于 VDOT 跑力的常见疑问',
+    faqs: [
+      {
+        q: '什么是 VDOT 跑力？',
+        a: 'VDOT 是由美国运动生理学家杰克·丹尼尔斯（Jack Daniels）提出的跑力指标，结合比赛成绩与跑步经济性估算综合有氧能力，并用于推算不同比赛距离的等效成绩和训练配速。',
+      },
+      {
+        q: '用哪一段比赛距离测算 VDOT 最准？',
+        a: '近期全力完成的 5 公里、10 公里或半程马拉松通常最稳定可靠；如果长跑有氧储备还不够，短距离（如 1 英里）算出的全马预测会略偏乐观。',
+      },
+      {
+        q: '为什么平时轻松跑的配速不能直接拿来算 VDOT？',
+        a: 'VDOT 默认输入的是接近全力竞速的成绩。如果用轻松跑成绩直接查表会低估真实能力；在 PaceGuru App 中会根据心率强度与温湿度进行校正。',
+      },
+      {
+        q: 'PaceGuru 如何自动追踪我的 VDOT 变化？',
+        a: 'PaceGuru 直连 Apple 健康中的 Apple Watch 跑步记录，每次跑后自动结合配速、心率与天气估算跑力趋势，并与 18 周马拉松计划及配速区间联动。',
+      },
+    ],
+    relatedTitle: '更多免费跑步工具',
+    relatedTools: [
+      { title: '马拉松配速分段表', desc: '生成 5K–全马每公里匀速或负分段配速手环', href: 'https://paceguru.app/tools/marathon-pace-splits/zh' },
+      { title: '心率区间计算器', desc: '按 Karvonen 储备心率法精确划分 5 大训练区间', href: 'https://paceguru.app/tools/heart-rate-zones/zh' },
+      { title: '汉森马拉松配速计算器', desc: '输入目标成绩生成 18 周完整训练课表与配速', href: 'https://paceguru.app/plans/hanson?lang=zh' },
+    ],
     distances: { '16': '1 英里', '30': '3 公里', '50': '5 公里', '100': '10 公里', '211': '半程马拉松', '422': '马拉松' },
   },
   en: {
@@ -86,6 +113,33 @@ const copies = {
     appCtaButton: 'Download PaceGuru Free on App Store',
     footerNote: 'The calculation happens in this page. No sign-in needed.',
     footerLink: 'PaceGuru running training and analysis',
+    paceUnit: '/km',
+    faqEyebrow: 'FAQ',
+    faqTitle: 'Frequently Asked Questions About VDOT',
+    faqs: [
+      {
+        q: 'What is VDOT in running?',
+        a: 'VDOT is a running fitness score created by coach and exercise physiologist Jack Daniels. It combines VO2max and running economy into a single number used to predict equivalent race times and set training paces.',
+      },
+      {
+        q: 'Which race distance gives the best VDOT estimate?',
+        a: 'A recent all-out 5K, 10K, or Half Marathon usually gives the most accurate VDOT score. Shorter 1-mile tests can overpredict marathon readiness unless you already have strong aerobic mileage.',
+      },
+      {
+        q: 'Why should I avoid entering an easy run pace into a VDOT calculator?',
+        a: 'Standard VDOT tables assume a near-maximum race effort, so plugging in a relaxed easy run will understate your fitness. PaceGuru on iOS adjusts VDOT estimates automatically using heart rate effort and weather conditions.',
+      },
+      {
+        q: 'How does PaceGuru track VDOT from Apple Watch?',
+        a: 'PaceGuru reads your workouts directly from Apple Health, estimates effort-corrected VDOT trends after each run, and pairs them with custom pace zones and 18-week Hansons and Daniels training plans.',
+      },
+    ],
+    relatedTitle: 'More Free Running Tools',
+    relatedTools: [
+      { title: 'Marathon Pace Chart & Splits', desc: 'Build printable even or negative-split pacing bands for 5K to Full Marathon', href: 'https://paceguru.app/tools/marathon-pace-splits/en' },
+      { title: 'Heart Rate Zone Calculator', desc: 'Calculate 5 Karvonen heart rate reserve training zones matching PaceGuru', href: 'https://paceguru.app/tools/heart-rate-zones/en' },
+      { title: 'Hansons Marathon Pace Calculator', desc: 'Get Easy, Tempo, Strength & Speed paces with an 18-week plan', href: 'https://paceguru.app/plans/hanson?lang=en' },
+    ],
     distances: { '16': '1 mile', '30': '3K', '50': '5K', '100': '10K', '211': 'Half marathon', '422': 'Marathon' },
   },
   ja: {
@@ -129,6 +183,33 @@ const copies = {
     appCtaButton: 'App Store で PaceGuru を無料ダウンロード',
     footerNote: '計算はこのページ内で完了します。サインインは不要です。',
     footerLink: 'PaceGuru のランニング分析とトレーニング',
+    paceUnit: '/km',
+    faqEyebrow: 'よくある質問',
+    faqTitle: 'VDOT 計算に関するよくある質問',
+    faqs: [
+      {
+        q: 'ランニングにおける VDOT とは何ですか？',
+        a: 'VDOT はジャック・ダニエルズ博士が考案した走力指標です。最大酸素摂取量（VO2max）とランニングエコノミーを統合し、各距離の予想レースタイムや練習ペースを導き出します。',
+      },
+      {
+        q: 'どの距離の記録を入力すると最も正確ですか？',
+        a: '直近で全力走した 5K・10K・ハーフマラソンの記録が最も安定しています。持久力が発展途上の場合、1マイルなどの短距離記録からのフルマラソン予測はやや速めに出ることがあります。',
+      },
+      {
+        q: 'ジョグやイージーランのタイムを入れてもよいですか？',
+        a: '標準的な VDOT 換算表はレース強度を前提としているため、楽なジョグを入れると走力が低く算出されます。iOS 版 PaceGuru では心拍数や気温・湿度を加味した VDOT 推移を確認できます。',
+      },
+      {
+        q: 'Apple Watch のデータから VDOT を追跡できますか？',
+        a: 'PaceGuru は Apple ヘルスケアのラン記録から毎回の強度補正 VDOT を追跡し、心拍ゾーンやマラソン用スプリット計画にそのまま活かせます。',
+      },
+    ],
+    relatedTitle: 'その他の無料ランニングツール',
+    relatedTools: [
+      { title: 'マラソンペース表・スプリット計算機', desc: '5K〜フルのイーブン・ネガティブスプリット表を作成・印刷', href: 'https://paceguru.app/tools/marathon-pace-splits/ja' },
+      { title: '心拍数ゾーン計算機', desc: 'カルボーネン法で 5 段階の心拍トレーニングゾーンを算出', href: 'https://paceguru.app/tools/heart-rate-zones/ja' },
+      { title: 'ハンソン・マラソンペース計算機', desc: '目標タイムから 18 週間の各種練習ペースを一括算出', href: 'https://paceguru.app/plans/hanson?lang=en' },
+    ],
     distances: { '16': '1マイル', '30': '3K', '50': '5K', '100': '10K', '211': 'ハーフマラソン', '422': 'マラソン' },
   },
 };

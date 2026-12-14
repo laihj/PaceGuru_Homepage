@@ -74,6 +74,19 @@
 .guidance > p:not(.eyebrow) { max-width: 600px; margin: 20px 0 24px; color: var(--vdot-muted); font-size: 17px; line-height: 1.8; }
 .guidance a { color: var(--vdot-accent-deep); font-weight: 700; text-decoration: none; }
 .guidance a span { margin-left: 6px; font-size: 20px; }
+.faqSection { padding: 72px 0 64px; border-top: 1px solid var(--vdot-line); }
+.faqSection h2 { margin: 8px 0 28px; font-size: clamp(26px, 3.6vw, 36px); letter-spacing: -0.045em; line-height: 1.08; }
+.faqList { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.faqItem { padding: 22px 24px; border: 1px solid var(--vdot-line); border-radius: 16px; background: #fff; }
+.faqItem h3 { margin: 0 0 8px; font-size: 16px; letter-spacing: -0.02em; color: var(--vdot-ink); }
+.faqItem p { margin: 0; color: var(--vdot-muted); font-size: 14px; line-height: 1.7; }
+.relatedSection { padding: 0 0 64px; }
+.relatedSection h2 { margin: 0 0 20px; font-size: 20px; letter-spacing: -0.03em; }
+.relatedGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.relatedCard { display: flex; flex-direction: column; gap: 6px; padding: 20px 22px; border: 1px solid var(--vdot-line); border-radius: 14px; background: var(--vdot-panel); text-decoration: none; transition: border-color .16s ease, transform .16s ease; }
+.relatedCard:hover { border-color: var(--vdot-accent); transform: translateY(-1px); }
+.relatedCard strong { color: var(--vdot-ink); font-size: 15px; }
+.relatedCard span { color: var(--vdot-muted); font-size: 13px; line-height: 1.55; }
 .footer { display: flex; justify-content: space-between; gap: 24px; padding-top: 24px; border-top: 1px solid var(--vdot-line); color: var(--vdot-muted); font-size: 13px; }
 .footer p { margin: 0; }
 .footer a { color: var(--vdot-ink); text-decoration: none; }
@@ -96,6 +109,9 @@
   .predictionRow strong { font-size: 15px; }
   .currentRace em { display: block; margin: 3px 0 0; }
   .guidance { padding: 54px 0 72px; }
+  .faqSection { padding: 52px 0 48px; }
+  .faqList, .relatedGrid { grid-template-columns: 1fr; }
+  .relatedSection { padding-bottom: 44px; }
   .appCta { flex-direction: column; align-items: flex-start; padding: 24px 20px; margin-bottom: 44px; }
   .appCtaButton { width: 100%; }
   .footer { display: block; }

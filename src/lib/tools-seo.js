@@ -266,7 +266,7 @@ const HR_COPY = {
 
 const SPLITS_COPY = {
   en: {
-    metaTitle: 'Marathon Pace Chart & Split Calculator (5K, 10K, Half, Full) | PaceGuru',
+    metaTitle: 'Marathon Pace Chart & Split Calculator (Free 5K–Full)',
     metaDescription: 'Free marathon pace split calculator for 5K, 10K, Half Marathon, and Marathon. Generate km or mile pacing charts with even or negative split strategies and printable pace bands.',
     metaKeywords: 'marathon pace calculator, marathon split calculator, marathon pace chart, negative split calculator, half marathon pace chart, running pace band',
     appName: 'PaceGuru Marathon Pace Split Calculator',
