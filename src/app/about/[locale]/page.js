@@ -5,7 +5,7 @@ import { getAboutContent } from '../../../lib/about';
 import LanguageSwitcher from '../../../components/LanguageSwitcher';
 import { notFound } from 'next/navigation';
 import { isSupportedLocale, getHreflang, OG_LOCALE_BY_LOCALE } from '../../../lib/i18n';
-import { absoluteUrl } from '../../../lib/site';
+import { absoluteUrl, ogImagePath } from '../../../lib/site';
 
 // 三个语言构建期预渲染；未知 locale 走 notFound
 export function generateStaticParams() {
@@ -58,7 +58,7 @@ export async function generateMetadata({ params }) {
       siteName: 'PaceGuru',
       images: [
         {
-          url: absoluteUrl('/ograph.png'),
+          url: absoluteUrl(ogImagePath(locale)),
           width: 1200,
           height: 630,
           alt: t.title,
@@ -71,7 +71,7 @@ export async function generateMetadata({ params }) {
       card: 'summary_large_image',
       title: t.title,
       description: t.description,
-      images: [absoluteUrl('/ograph.png')],
+      images: [absoluteUrl(ogImagePath(locale))],
       creator: '@paceguru',
     },
     keywords: t.keywords,

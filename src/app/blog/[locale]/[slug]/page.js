@@ -8,7 +8,7 @@ import AppStoreDownload from '../../../../components/AppStoreDownload';
 import MobileStickyCTA from '../../../../components/MobileStickyCTA';
 import LanguageSwitcher from '../../../../components/LanguageSwitcher';
 import { isSupportedLocale, SUPPORTED_LOCALES, getHreflang, OG_LOCALE_BY_LOCALE } from '../../../../lib/i18n';
-import { SITE_URL, absoluteUrl } from '../../../../lib/site';
+import { SITE_URL, absoluteUrl, ogImagePath } from '../../../../lib/site';
 
 // 正文组件映射提到模块级复用。
 const markdownComponents = {
@@ -48,7 +48,7 @@ export async function generateMetadata({ params }) {
   const title = post.frontmatter.title;
   const description = post.frontmatter.excerpt || post.content.substring(0, 160).replace(/[#*`]/g, '').trim();
   const canonicalUrl = absoluteUrl(`/blog/${locale}/${slug}`);
-  const imageUrl = absoluteUrl(post.frontmatter.featuredImage || '/ograph.png');
+  const imageUrl = absoluteUrl(post.frontmatter.featuredImage || ogImagePath(locale));
   const availableLocales = SUPPORTED_LOCALES.filter(
     (availableLocale) => getPostBySlug('blog', availableLocale, slug)
   );
@@ -157,7 +157,7 @@ export default async function BlogPost({ params }) {
 
   // Get full image URL for schema
   const getImageUrl = (imgPath) => {
-    return absoluteUrl(imgPath || '/ograph.png');
+    return absoluteUrl(imgPath || ogImagePath(locale));
   };
 
   const imageUrl = getImageUrl(post.frontmatter.featuredImage);

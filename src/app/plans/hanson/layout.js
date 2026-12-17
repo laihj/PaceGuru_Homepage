@@ -1,5 +1,5 @@
 import React from 'react';
-import { SITE_URL, absoluteUrl } from '../../../lib/site';
+import { SITE_URL, absoluteUrl, ogImagePath } from '../../../lib/site';
 
 const HANSON_FAQS = [
   {
@@ -61,7 +61,7 @@ export async function generateMetadata({ searchParams }) {
       type: 'website',
       images: [
         {
-          url: absoluteUrl('/ograph.png'),
+          url: absoluteUrl(ogImagePath(lang)),
           width: 1200,
           height: 630,
           alt: t.title,
@@ -72,7 +72,7 @@ export async function generateMetadata({ searchParams }) {
       card: 'summary_large_image',
       title: t.title,
       description: t.description,
-      images: [absoluteUrl('/ograph.png')],
+      images: [absoluteUrl(ogImagePath(lang))],
     },
   };
 }

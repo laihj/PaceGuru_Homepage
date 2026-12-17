@@ -8,7 +8,7 @@ import PhoneMockup from "../../components/PhoneMockup";
 import MobileStickyCTA from "../../components/MobileStickyCTA";
 import { notFound } from 'next/navigation';
 import { isSupportedLocale } from '../../lib/i18n';
-import { SITE_URL } from '../../lib/site';
+import { SITE_URL, ogImagePath } from '../../lib/site';
 import { getAppStoreUrl } from '../../lib/app-store';
 
 const SCREENSHOT_DIR = path.join(process.cwd(), 'public', 'images', 'screenshots');
@@ -81,7 +81,7 @@ export async function generateMetadata({ params }) {
       siteName: 'PaceGuru',
       images: [
         {
-          url: '/ograph.png',
+          url: ogImagePath(locale),
           width: 1200,
           height: 630,
           alt: data.title,
@@ -94,7 +94,7 @@ export async function generateMetadata({ params }) {
       card: 'summary_large_image',
       title: data.title,
       description: data.description,
-      images: ['/ograph.png'],
+      images: [ogImagePath(locale)],
       creator: '@paceguru',
     },
     alternates: {

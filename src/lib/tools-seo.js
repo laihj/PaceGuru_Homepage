@@ -1,5 +1,5 @@
 import { SUPPORTED_LOCALES, OG_LOCALE_BY_LOCALE, getHreflang, isSupportedLocale } from './i18n.js';
-import { SITE_URL, absoluteUrl } from './site.js';
+import { SITE_URL, absoluteUrl, ogImagePath } from './site.js';
 
 export const TOOL_SLUGS = {
   hr: 'heart-rate-zones',
@@ -588,7 +588,7 @@ export function getToolMetadata(toolSlug, locale = 'en') {
       type: 'website',
       images: [
         {
-          url: absoluteUrl('/ograph.png'),
+          url: absoluteUrl(ogImagePath(safeLocale)),
           width: 1200,
           height: 630,
           alt: copy.metaTitle,
@@ -599,7 +599,7 @@ export function getToolMetadata(toolSlug, locale = 'en') {
       card: 'summary_large_image',
       title: copy.metaTitle,
       description: copy.metaDescription,
-      images: [absoluteUrl('/ograph.png')],
+      images: [absoluteUrl(ogImagePath(safeLocale))],
       creator: '@paceguru',
     },
     robots: {

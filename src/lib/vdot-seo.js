@@ -1,5 +1,6 @@
 import { DEFAULT_VDOT_LOCALE, VDOT_LOCALES, getVdotCopy, vdotPath } from './vdot-i18n.js';
 import { APP_STORE_APP_ID } from './app-store.js';
+import { absoluteUrl, ogImagePath } from './site.js';
 
 export const VDOT_SITE_URL = 'https://vdot.paceguru.app';
 
@@ -43,13 +44,23 @@ export function getVdotMetadata(locale = DEFAULT_VDOT_LOCALE) {
       description,
       url: vdotUrl(locale),
       siteName: 'PaceGuru',
+      images: [
+        {
+          url: absoluteUrl(ogImagePath(locale)),
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+      ],
       locale: openGraphLocales[locale] || openGraphLocales[DEFAULT_VDOT_LOCALE],
       type: 'website',
     },
     twitter: {
-      card: 'summary',
+      card: 'summary_large_image',
       title,
       description,
+      images: [absoluteUrl(ogImagePath(locale))],
+      creator: '@paceguru',
     },
     robots: {
       index: true,
