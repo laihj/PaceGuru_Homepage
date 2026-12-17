@@ -22,6 +22,8 @@
 .localeLink:hover, .localeLinkActive { color: var(--vdot-accent-deep); font-weight: 750; }
 .toolLabel, .eyebrow, .step { color: var(--vdot-accent-deep); font-size: 11px; font-weight: 750; letter-spacing: 0.13em; }
 .toolLabel { color: var(--vdot-muted); }
+.headerCta { display: inline-flex; align-items: center; padding: 7px 14px; border-radius: 999px; background: var(--vdot-accent-deep); color: #fff; font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap; transition: background .16s ease, transform .16s ease; }
+.headerCta:hover { background: var(--vdot-accent); transform: translateY(-1px); }
 .hero { max-width: 730px; padding: 94px 0 64px; }
 .hero h1, .guidance h2, .sectionHeading h2 { letter-spacing: -0.055em; }
 .hero h1 { max-width: 680px; margin: 10px 0 18px; font-size: clamp(42px, 7vw, 76px); line-height: 0.98; }
@@ -50,6 +52,10 @@
 .resultCaption { margin: 16px 0 0; color: #efecf8; font-size: 14px; }
 .resultRule { width: 100%; height: 1px; margin: 27px 0 16px; background: rgba(255,255,255,.32); }
 .resultNote, .emptyResult p { margin: 0; color: #eeebf7; font-size: 13px; line-height: 1.65; }
+.resultCta { display: flex; flex-direction: column; gap: 4px; margin-top: 20px; padding: 14px 16px; border: 1px solid rgba(255, 255, 255, .28); border-radius: 12px; background: rgba(255, 255, 255, .14); color: #fff; text-decoration: none; transition: background .16s ease, border-color .16s ease; }
+.resultCta:hover { background: rgba(255, 255, 255, .22); border-color: rgba(255, 255, 255, .45); }
+.resultCta span { font-size: 12px; color: #efecf8; }
+.resultCta strong { font-size: 14px; font-weight: 700; color: #fff; }
 .emptyResult { padding-top: 40px; }
 .emptyResult h2 { color: #fff; }
 .predictionSection { padding: 110px 0; }
@@ -92,9 +98,10 @@
 .footer a { color: var(--vdot-ink); text-decoration: none; }
 
 @media (max-width: 720px) {
-  .shell { padding: 22px 18px 28px; }
+  .shell { padding: 22px 18px 84px; }
   .toolLabel { display: none; }
-  .headerTools { gap: 0; }
+  .headerTools { gap: 12px; }
+  .headerCta { padding: 6px 11px; font-size: 11px; }
   .hero { padding: 66px 0 43px; }
   .hero h1 { font-size: 46px; }
   .hero > p:last-child { font-size: 16px; }

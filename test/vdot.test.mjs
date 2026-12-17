@@ -71,3 +71,45 @@ test('provides localized calculator copy and language-specific URLs', async () =
   assert.equal(result.alternates['zh-CN'], 'https://vdot.paceguru.app/');
   assert.equal(result.alternates.ja, 'https://vdot.paceguru.app/ja');
 });
+
+test('includes Smart App Banner metadata and auto instant VDOT CTA copy for all locales', async () => {
+  const result = await runCalculator(`
+    import { VDOT_LOCALES, getVdotCopy } from './src/lib/vdot-i18n.js';
+    import { getVdotMetadata } from './src/lib/vdot-seo.js';
+    const data = Object.fromEntries(VDOT_LOCALES.map((locale) => [
+      locale,
+      {
+        smartBanner: getVdotMetadata(locale).other['apple-itunes-app'],
+        copy: getVdotCopy(locale),
+      },
+    ]));
+    console.log(JSON.stringify(data));
+  `);
+
+  const requiredKeys = [
+    'headerDownload',
+    'resultCtaHint',
+    'resultCtaLink',
+    'appCtaEyebrow',
+    'appCtaTitle',
+    'appCtaDescription',
+    'appCtaButton',
+    'stickyCtaTitle',
+    'stickyCtaAction',
+  ];
+
+  for (const locale of ['zh', 'en', 'ja']) {
+    assert.equal(result[locale].smartBanner, 'app-id=6468926049');
+    for (const key of requiredKeys) {
+      assert.ok(
+        typeof result[locale].copy[key] === 'string' && result[locale].copy[key].length > 0,
+        `${locale}.${key} should be non-empty`,
+      );
+    }
+  }
+
+  assert.match(result.zh.copy.appCtaTitle, /即时 VDOT/);
+  assert.match(result.zh.copy.appCtaTitle, /每/);
+  assert.match(result.zh.copy.appCtaDescription, /即时 VDOT/);
+  assert.match(result.zh.copy.appCtaDescription, /每/);
+});

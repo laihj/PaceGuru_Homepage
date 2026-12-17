@@ -1,4 +1,5 @@
 import { DEFAULT_VDOT_LOCALE, VDOT_LOCALES, getVdotCopy, vdotPath } from './vdot-i18n.js';
+import { APP_STORE_APP_ID } from './app-store.js';
 
 export const VDOT_SITE_URL = 'https://vdot.paceguru.app';
 
@@ -55,6 +56,7 @@ export function getVdotMetadata(locale = DEFAULT_VDOT_LOCALE) {
       follow: true,
     },
     other: {
+      'apple-itunes-app': `app-id=${APP_STORE_APP_ID}`,
       'application-name': 'PaceGuru VDOT Calculator',
       'content-language': locale,
       'x-vdot-locale-name': copy.localeName,

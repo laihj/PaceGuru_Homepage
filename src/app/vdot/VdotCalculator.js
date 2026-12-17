@@ -11,6 +11,7 @@ import {
 } from '../../lib/vdot';
 import { DEFAULT_VDOT_LOCALE, VDOT_LOCALES, getVdotCopy, vdotPath } from '../../lib/vdot-i18n';
 import { getAppStoreUrl } from '../../lib/app-store';
+import MobileStickyCTA from '../../components/MobileStickyCTA';
 import styles from './vdot.module.css';
 
 const DEFAULT_TIME = { hours: '0', minutes: '25', seconds: '0' };
@@ -79,6 +80,14 @@ export default function VdotCalculator({ locale = DEFAULT_VDOT_LOCALE }) {
               ))}
             </nav>
             <span className={styles.toolLabel}>{copy.toolLabel}</span>
+            <a
+              className={styles.headerCta}
+              href={getAppStoreUrl({ locale, placement: 'vdot-header' })}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {copy.headerDownload}
+            </a>
           </div>
         </header>
 
@@ -145,6 +154,15 @@ export default function VdotCalculator({ locale = DEFAULT_VDOT_LOCALE }) {
                 <p className={styles.resultCaption}>{copy.resultCaption(selectedEvent.label, formatDuration(seconds))}</p>
                 <div className={styles.resultRule} />
                 <p className={styles.resultNote}>{copy.resultNote}</p>
+                <a
+                  className={styles.resultCta}
+                  href={getAppStoreUrl({ locale, placement: 'vdot-result' })}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>{copy.resultCtaHint}</span>
+                  <strong>{copy.resultCtaLink}</strong>
+                </a>
               </>
             )}
           </div>
@@ -227,6 +245,12 @@ export default function VdotCalculator({ locale = DEFAULT_VDOT_LOCALE }) {
           <a href={copy.brandHomeUrl}>{copy.footerLink}</a>
         </footer>
       </div>
+      <MobileStickyCTA
+        locale={locale}
+        placement="vdot-sticky"
+        title={copy.stickyCtaTitle}
+        action={copy.stickyCtaAction}
+      />
     </main>
   );
 }
