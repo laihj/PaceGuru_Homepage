@@ -580,7 +580,7 @@ export default async function LocalizedHome({ params }) {
 
   const appData = schemaData[locale] || schemaData.en;
   const baseUrl = SITE_URL;
-  const pageUrl = locale === 'en' ? baseUrl : `${baseUrl}/${locale}`;
+  const pageUrl = `${baseUrl}/${locale}`;
 
   const softwareSchema = {
     '@context': 'https://schema.org',
@@ -1062,6 +1062,9 @@ export default async function LocalizedHome({ params }) {
               </a>
               <a href="https://www.laihjx.com/paceguru-privacy" target="_blank" rel="noopener noreferrer" className="hover:text-gray-300 transition-colors">
                 {t.privacyPolicy}
+              </a>
+              <a href="/llms.txt" className="hover:text-gray-300 transition-colors">
+                {locale === 'zh' ? 'AI 内容索引' : locale === 'ja' ? 'AI 向けサイト索引' : 'AI site index'}
               </a>
             </div>
           </div>

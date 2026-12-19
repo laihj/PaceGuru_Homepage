@@ -36,6 +36,7 @@ const markdownComponents = {
 
 export async function generateMetadata({ params }) {
   const { locale, slug } = await params;
+  if (!isSupportedLocale(locale)) return {};
   const post = getPostBySlug('blog', locale, slug);
   
   if (!post) {
@@ -71,6 +72,7 @@ export async function generateMetadata({ params }) {
       languages: alternateLanguages,
       types: {
         'application/rss+xml': absoluteUrl('/feed.xml'),
+        'text/markdown': `${canonicalUrl}/markdown`,
       },
     },
     openGraph: {

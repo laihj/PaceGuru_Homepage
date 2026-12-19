@@ -1,0 +1,23 @@
+# PaceGuru
+
+> PaceGuru is an iPhone and Apple Watch running app for reviewing workouts and following training plans. Its public website offers running guides and free calculators in English, Simplified Chinese, and Japanese, with the Hansons planner available in English and Chinese.
+
+## Product and support
+
+- [English homepage](https://paceguru.app/en): App capabilities, Apple Watch support, and frequently asked questions.
+- [简体中文首页](https://paceguru.app/zh): 跑步记录分析、训练计划和常见问题。
+- [日本語ホーム](https://paceguru.app/ja): ランニング記録、トレーニング計画、よくある質問。
+- [About PaceGuru](https://paceguru.app/about/en): Product background and support information.
+
+## Free running tools
+
+- [VDOT calculator](https://vdot.paceguru.app/en): Estimate current VDOT and equivalent race performances from a recent race result.
+- [Marathon pace and splits](https://paceguru.app/tools/marathon-pace-splits/en): Calculate even or negative splits for races from 5K to marathon.
+- [Heart rate zones](https://paceguru.app/tools/heart-rate-zones/en): Calculate training zones using heart rate reserve.
+- [Hansons Marathon Method](https://paceguru.app/plans/hanson): Look up training paces and generate an 18-week beginner or advanced schedule.
+
+## Training and release notes
+
+- [English blog](https://paceguru.app/blog/en): Training guides and app updates.
+- [中文博客](https://paceguru.app/blog/zh): 跑步训练文章和版本介绍。
+- [日本語ブログ](https://paceguru.app/blog/ja): ランニングの解説記事とリリース情報。

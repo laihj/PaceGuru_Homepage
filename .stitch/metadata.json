@@ -1,0 +1,12 @@
+{
+  "projectId": "5252176168003692053",
+  "title": "PaceGuru",
+  "screens": [],
+  "designSystem": {
+    "assetId": "ad99e4688bc74e8eb58e223afb75b6d8",
+    "primaryColor": "#8172ad",
+    "secondaryColor": "#58a885",
+    "backgroundColor": "#0a0a0a",
+    "fontFamily": "Geist Sans"
+  }
+}

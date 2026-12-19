@@ -76,6 +76,7 @@ export function getPosts(type, locale = 'en') {
 
 // Get a single post by slug
 export function getPostBySlug(type, locale, slug) {
+  if (!/^[a-zA-Z0-9][a-zA-Z0-9_-]*$/.test(slug)) return null;
   const fullPath = path.join(contentDirectory, type, locale, `${slug}.md`);
   
   if (!fs.existsSync(fullPath)) {
