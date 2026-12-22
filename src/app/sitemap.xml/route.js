@@ -95,16 +95,16 @@ export async function GET() {
     });
   });
 
-  // Hansons 马拉松计划落地页（补齐中英 hreflang 与较高权重；vdot 子域由 /vdot/sitemap.xml 独立提供）
+  // Hansons 马拉松计划落地页（补齐中英 hreflang 与较高权重）
   addUrl(`${baseUrl}/plans/hanson`, new Date().toISOString().split('T')[0], 'monthly', '0.8', {
     en: `${baseUrl}/plans/hanson?lang=en`,
     'zh-CN': `${baseUrl}/plans/hanson?lang=zh`,
     'x-default': `${baseUrl}/plans/hanson?lang=en`,
   });
 
-  // 免费跑步 SEO 工具（心率区间计算器 / 马拉松配速分段表）
+  // 免费跑步 SEO 工具（心率区间计算器 / 马拉松配速分段表 / VDOT 跑力计算器）
   const today = new Date().toISOString().split('T')[0];
-  for (const toolSlug of ['heart-rate-zones', 'marathon-pace-splits']) {
+  for (const toolSlug of ['heart-rate-zones', 'marathon-pace-splits', 'vdot']) {
     const toolAlternates = alternatesFor(locale => `${baseUrl}/tools/${toolSlug}/${locale}`);
     locales.forEach(locale => {
       addUrl(`${baseUrl}/tools/${toolSlug}/${locale}`, today, 'monthly', '0.9', toolAlternates);

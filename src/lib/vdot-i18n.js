@@ -238,5 +238,5 @@ export function getVdotCopy(locale = DEFAULT_VDOT_LOCALE) {
 }
 
 export function vdotPath(locale = DEFAULT_VDOT_LOCALE) {
-  return locale === DEFAULT_VDOT_LOCALE ? '/' : `/${locale}`;
+  return `/tools/vdot/${isVdotLocale(locale) ? locale : DEFAULT_VDOT_LOCALE}`;
 }

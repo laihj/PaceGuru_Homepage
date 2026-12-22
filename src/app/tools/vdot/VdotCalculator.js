@@ -8,10 +8,10 @@ import {
   getFinishTimeForVdot,
   getPaceForVdot,
   getVdotForRace,
-} from '../../lib/vdot';
-import { DEFAULT_VDOT_LOCALE, VDOT_LOCALES, getVdotCopy, vdotPath } from '../../lib/vdot-i18n';
-import { getAppStoreUrl } from '../../lib/app-store';
-import MobileStickyCTA from '../../components/MobileStickyCTA';
+} from '../../../lib/vdot';
+import { DEFAULT_VDOT_LOCALE, VDOT_LOCALES, getVdotCopy, vdotPath } from '../../../lib/vdot-i18n';
+import { getAppStoreUrl } from '../../../lib/app-store';
+import MobileStickyCTA from '../../../components/MobileStickyCTA';
 import styles from './vdot.module.css';
 
 const DEFAULT_TIME = { hours: '0', minutes: '25', seconds: '0' };

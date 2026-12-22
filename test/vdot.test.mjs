@@ -66,10 +66,12 @@ test('provides localized calculator copy and language-specific URLs', async () =
   assert.deepEqual(result.locales, ['zh', 'en', 'ja']);
   assert.equal(result.englishTitle, 'One race. A clearer read on your current ability.');
   assert.equal(result.japaneseTitle, 'レースひとつで、今の走力が見えてくる。');
-  assert.equal(result.chineseUrl, 'https://vdot.paceguru.app/');
-  assert.equal(result.englishCanonical, '/en');
-  assert.equal(result.alternates['zh-CN'], 'https://vdot.paceguru.app/');
-  assert.equal(result.alternates.ja, 'https://vdot.paceguru.app/ja');
+  assert.equal(result.chineseUrl, 'https://paceguru.app/tools/vdot/zh');
+  assert.equal(result.englishCanonical, 'https://paceguru.app/tools/vdot/en');
+  assert.equal(result.alternates['zh-CN'], 'https://paceguru.app/tools/vdot/zh');
+  assert.equal(result.alternates.en, 'https://paceguru.app/tools/vdot/en');
+  assert.equal(result.alternates.ja, 'https://paceguru.app/tools/vdot/ja');
+  assert.equal(result.alternates['x-default'], 'https://paceguru.app/tools/vdot/en');
 });
 
 test('includes Smart App Banner metadata and auto instant VDOT CTA copy for all locales', async () => {

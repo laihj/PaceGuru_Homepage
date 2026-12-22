@@ -84,8 +84,8 @@ export const metadata = {
 // 根 layout 拿不到 [locale] 段参数，此前借 middleware 注入的 header 推断，
 // 但根 layout 调 headers() 会把全站（含首页）拖成动态渲染，TTFB 显著变差。
 // 改为静态输出 lang="en"，再用下面这段同步内联脚本在首帧前按 URL 修正。
-// 逻辑与原服务端版本一致（含 vdot.paceguru.app 子站默认中文）。
-const LANG_FIX_SCRIPT = `(function(){try{var p=location.pathname,l;if(/^(www\\.)?vdot\\.paceguru\\.app$/.test(location.hostname)){var m=p.match(/^\\/(en|zh|ja)(\\/|$)/);l=m?({en:'en',ja:'ja',zh:'zh-CN'})[m[1]]:'zh-CN';}else{l=/(^|\\/)zh(\\/|$)/.test(p)?'zh-CN':/(^|\\/)ja(\\/|$)/.test(p)?'ja':'en';}document.documentElement.lang=l;}catch(e){}})();`;
+// 逻辑与原服务端版本一致。
+const LANG_FIX_SCRIPT = `(function(){try{var p=location.pathname,l=/(^|\\/)zh(\\/|$)/.test(p)?'zh-CN':/(^|\\/)ja(\\/|$)/.test(p)?'ja':'en';document.documentElement.lang=l;}catch(e){}})();`;
 
 export default function RootLayout({ children }) {
   return (

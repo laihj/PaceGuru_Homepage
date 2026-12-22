@@ -53,7 +53,7 @@ const texts = {
     relatedTools: [
       { title: "马拉松配速分段表", desc: "生成 5K–全马每公里匀速或负分段配速手环", href: "/tools/marathon-pace-splits/zh", external: false },
       { title: "心率区间计算器", desc: "按 Karvonen 储备心率法精确划分 5 大训练区间", href: "/tools/heart-rate-zones/zh", external: false },
-      { title: "VDOT 跑力计算器", desc: "用近期比赛成绩反推跑力值与 E/M/T/I/R 配速", href: "https://vdot.paceguru.app/", external: true },
+      { title: "VDOT 跑力计算器", desc: "用近期比赛成绩反推跑力值与 E/M/T/I/R 配速", href: "/tools/vdot/zh", external: false },
     ],
   },
   en: {
@@ -96,7 +96,7 @@ const texts = {
     relatedTools: [
       { title: "Marathon Pace Chart & Splits", desc: "Build printable even or negative-split pacing bands for 5K to Full Marathon", href: "/tools/marathon-pace-splits/en", external: false },
       { title: "Heart Rate Zone Calculator", desc: "Calculate 5 Karvonen heart rate reserve training zones matching PaceGuru", href: "/tools/heart-rate-zones/en", external: false },
-      { title: "VDOT Running Calculator", desc: "Estimate Jack Daniels VDOT fitness and E/M/T/I/R training paces", href: "https://vdot.paceguru.app/en", external: true },
+      { title: "VDOT Running Calculator", desc: "Estimate Jack Daniels VDOT fitness and E/M/T/I/R training paces", href: "/tools/vdot/en", external: false },
     ],
   }
 };

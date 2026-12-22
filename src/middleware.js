@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { reportA7sCrawler } from './lib/a7s';
+import { SITE_URL } from './lib/site';
 
 const SUPPORTED_LOCALES = ['en', 'zh', 'ja'];
 // 不带语言前缀的入口页，按语言偏好 307 到对应语言版本
@@ -9,6 +10,7 @@ const LOCALIZABLE_PATHS = new Set([
   '/blog',
   '/tools/heart-rate-zones',
   '/tools/marathon-pace-splits',
+  '/tools/vdot',
 ]);
 
 // 语言优先级：用户手动选过的 cookie > Accept-Language > 英文
@@ -39,22 +41,20 @@ export function middleware(request, event) {
 
   let response;
   const hostname = (request.headers.get('host') || '').split(':')[0].toLowerCase();
-  if (hostname === 'vdot.paceguru.app') {
-    requestHeaders.set('x-vdot-site', '1');
-    const localeMatch = request.nextUrl.pathname.match(/^\/(en|zh|ja)$/);
-    const locale = localeMatch?.[1] || 'zh';
-    requestHeaders.set('x-vdot-locale', locale);
-
-    if (request.nextUrl.pathname === '/') {
-      const url = request.nextUrl.clone();
-      url.pathname = '/vdot';
-      response = NextResponse.rewrite(url, { request: { headers: requestHeaders } });
-    } else if (localeMatch || request.nextUrl.pathname === '/robots.txt' || request.nextUrl.pathname === '/sitemap.xml') {
-      const url = request.nextUrl.clone();
-      url.pathname = `/vdot${request.nextUrl.pathname}`;
-      response = NextResponse.rewrite(url, { request: { headers: requestHeaders } });
+  const pathname = request.nextUrl.pathname;
+  if (hostname === 'vdot.paceguru.app' || hostname === 'www.vdot.paceguru.app') {
+    if (pathname === '/robots.txt' || pathname === '/sitemap.xml') {
+      response = NextResponse.redirect(`${SITE_URL}${pathname}`, 301);
+    } else {
+      const localeMatch = pathname.match(/^\/(en|zh|ja)(\/|$)/);
+      const locale = localeMatch?.[1] || 'zh';
+      response = NextResponse.redirect(`${SITE_URL}/tools/vdot/${locale}`, 301);
     }
-  } else if (LOCALIZABLE_PATHS.has(request.nextUrl.pathname)) {
+  } else if (pathname === '/vdot' || /^\/vdot\/(en|zh|ja)\/?$/.test(pathname)) {
+    const localeMatch = pathname.match(/^\/vdot\/(en|zh|ja)\/?$/);
+    const locale = localeMatch?.[1] || 'zh';
+    response = NextResponse.redirect(`${SITE_URL}/tools/vdot/${locale}`, 301);
+  } else if (LOCALIZABLE_PATHS.has(pathname)) {
     const locale = pickLocale(request);
     const url = request.nextUrl.clone();
     url.pathname = `${request.nextUrl.pathname === '/' ? '' : request.nextUrl.pathname}/${locale}`;

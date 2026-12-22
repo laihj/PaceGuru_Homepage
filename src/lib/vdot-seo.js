@@ -1,20 +1,18 @@
 import { DEFAULT_VDOT_LOCALE, VDOT_LOCALES, getVdotCopy, vdotPath } from './vdot-i18n.js';
 import { APP_STORE_APP_ID } from './app-store.js';
-import { absoluteUrl, ogImagePath } from './site.js';
-
-export const VDOT_SITE_URL = 'https://vdot.paceguru.app';
+import { SITE_URL, absoluteUrl, ogImagePath } from './site.js';
 
 const openGraphLocales = { zh: 'zh_CN', en: 'en_US', ja: 'ja_JP' };
 const hreflangLocales = { zh: 'zh-CN', en: 'en', ja: 'ja' };
 
 export function vdotUrl(locale = DEFAULT_VDOT_LOCALE) {
-  return new URL(vdotPath(locale), `${VDOT_SITE_URL}/`).toString();
+  return `${SITE_URL}${vdotPath(locale)}`;
 }
 
 export function vdotLanguageAlternates() {
   return Object.fromEntries([
     ...VDOT_LOCALES.map((locale) => [hreflangLocales[locale], vdotUrl(locale)]),
-    ['x-default', vdotUrl(DEFAULT_VDOT_LOCALE)],
+    ['x-default', vdotUrl('en')],
   ]);
 }
 
@@ -32,11 +30,10 @@ export function getVdotMetadata(locale = DEFAULT_VDOT_LOCALE) {
       : 'Free Jack Daniels VDOT running calculator. Enter a 1-mile to marathon race time to get your VDOT score and equivalent 5K, 10K, half & full marathon paces.';
 
   return {
-    metadataBase: new URL(VDOT_SITE_URL),
     title,
     description,
     alternates: {
-      canonical: vdotPath(locale),
+      canonical: vdotUrl(locale),
       languages: vdotLanguageAlternates(),
     },
     openGraph: {

@@ -237,8 +237,8 @@ export default async function LocalizedHome({ params }) {
           title: "VDOT Running Calculator",
           tag: "Jack Daniels VDOT",
           description: "Estimate your VDOT fitness score, equivalent race times, and E/M/T/I/R training paces.",
-          href: "https://vdot.paceguru.app/en",
-          external: true,
+          href: "/tools/vdot/en",
+          external: false,
         },
         {
           key: "hanson",
@@ -378,8 +378,8 @@ export default async function LocalizedHome({ params }) {
           title: "VDOT 跑力计算器",
           tag: "丹尼尔斯 VDOT",
           description: "基于丹尼尔斯跑步方程式，测算你的 VDOT 跑力值、等效完赛成绩与 E/M/T/I/R 训练配速。",
-          href: "https://vdot.paceguru.app/",
-          external: true,
+          href: "/tools/vdot/zh",
+          external: false,
         },
         {
           key: "hanson",
@@ -519,8 +519,8 @@ export default async function LocalizedHome({ params }) {
           title: "VDOT 計算機",
           tag: "ダニエルズ VDOT",
           description: "ジャック・ダニエルズ理論でVDOT値・予想レースタイム・E/M/T/I/Rトレーニングペースを算出。",
-          href: "https://vdot.paceguru.app/ja",
-          external: true,
+          href: "/tools/vdot/ja",
+          external: false,
         },
         {
           key: "hanson",
@@ -1045,9 +1045,9 @@ export default async function LocalizedHome({ params }) {
               </a>
             </div>
             <div className="flex flex-wrap justify-center gap-6">
-              <a href={locale === 'zh' ? 'https://vdot.paceguru.app/' : `https://vdot.paceguru.app/${locale}`} className="hover:text-gray-300 transition-colors">
+              <Link href={`/tools/vdot/${locale}`} className="hover:text-gray-300 transition-colors">
                 {locale === 'zh' ? 'VDOT 计算器' : locale === 'ja' ? 'VDOT計算機' : 'VDOT Calculator'}
-              </a>
+              </Link>
               <Link href={`/tools/heart-rate-zones/${locale}`} className="hover:text-gray-300 transition-colors">
                 {locale === 'zh' ? '心率区间计算器' : locale === 'ja' ? '心拍数ゾーン計算機' : 'HR Zone Calculator'}
               </Link>
