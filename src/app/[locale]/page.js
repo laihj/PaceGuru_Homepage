@@ -47,9 +47,9 @@ export async function generateMetadata({ params }) {
 
   const localeData = {
     en: {
-      title: "PaceGuru - Your Ultimate Apple Watch Running Companion",
-      description: "PaceGuru - Your Apple Watch running companion. Sync, analyze, and improve your running performance.",
-      keywords: "Apple Watch running app, running tracker, pace analysis, heart rate zones, training plans, VDOT calculator, marathon training, running performance",
+      title: "PaceGuru — Apple Watch Running App for Training Load & Marathon Plans",
+      description: "Apple Watch running app with Garmin-grade training load, WorkoutKit marathon plans, VDOT pace zones, and Apple Health sync—no extra watch or account required.",
+      keywords: "Apple Watch running app, best running app for Apple Watch, training load Apple Watch, marathon training plans, VDOT calculator, pace analysis, heart rate zones, Apple Health running",
       locale: "en_US"
     },
     zh: {

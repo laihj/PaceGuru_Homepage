@@ -235,3 +235,39 @@ export function calculatePaceSplits({
     splits,
   };
 }
+
+export const MARATHON_CHART_GOALS = [
+  2 * 3600 + 10 * 60,
+  2 * 3600 + 30 * 60,
+  2 * 3600 + 45 * 60,
+  3 * 3600,
+  3 * 3600 + 5 * 60,
+  3 * 3600 + 10 * 60,
+  3 * 3600 + 15 * 60,
+  3 * 3600 + 20 * 60,
+  3 * 3600 + 25 * 60,
+  3 * 3600 + 30 * 60,
+  3 * 3600 + 40 * 60,
+  3 * 3600 + 45 * 60,
+  3 * 3600 + 50 * 60,
+  4 * 3600,
+  4 * 3600 + 15 * 60,
+  4 * 3600 + 30 * 60,
+  4 * 3600 + 45 * 60,
+  5 * 3600,
+];
+
+export function getMarathonPaceChart() {
+  const marathonKm = RACE_PRESETS.marathon.km;
+  const marathonMi = RACE_PRESETS.marathon.mi;
+
+  return MARATHON_CHART_GOALS.map((goalSeconds) => ({
+    goalSeconds,
+    finishTime: formatClock(goalSeconds),
+    paceMi: formatPaceSeconds(goalSeconds / marathonMi),
+    paceKm: formatPaceSeconds(goalSeconds / marathonKm),
+    halfTime: formatClock(goalSeconds / 2),
+    split20Mi: formatClock((goalSeconds / marathonMi) * 20),
+    split30Km: formatClock((goalSeconds / marathonKm) * 30),
+  }));
+}

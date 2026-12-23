@@ -14,9 +14,9 @@ const geistMono = localFont({
 });
 
 export const metadata = {
-  title: "PaceGuru - Your Ultimate Apple Watch Running Companion",
-  description: "PaceGuru is your all-in-one running companion for Apple Watch. Sync, analyze, and improve your running performance with AI-powered insights.",
-  keywords: "Apple Watch running app, running tracker, pace analysis, heart rate zones, running companion, fitness app, marathon training, 5K training, running performance, Apple Watch sync",
+  title: "PaceGuru — Apple Watch Running App for Training Load & Marathon Plans",
+  description: "Apple Watch running app with Garmin-grade training load, WorkoutKit marathon plans, VDOT pace zones, and Apple Health sync—no extra watch or account required.",
+  keywords: "Apple Watch running app, best running app for Apple Watch, training load Apple Watch, marathon training plans, VDOT calculator, pace analysis, heart rate zones, Apple Health running",
   authors: [{ name: "PaceGuru Team" }],
   creator: "PaceGuru",
   publisher: "PaceGuru",
@@ -39,8 +39,8 @@ export const metadata = {
     'apple-itunes-app': 'app-id=6468926049',
   },
   openGraph: {
-    title: "PaceGuru - Your Ultimate Apple Watch Running Companion",
-    description: "PaceGuru - Your Apple Watch running companion. Sync, analyze, and improve your running performance.",
+    title: "PaceGuru — Apple Watch Running App for Training Load & Marathon Plans",
+    description: "Apple Watch running app with Garmin-grade training load, WorkoutKit marathon plans, VDOT pace zones, and Apple Health sync—no extra watch or account required.",
     url: SITE_URL,
     siteName: 'PaceGuru',
     images: [
@@ -56,8 +56,8 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: "PaceGuru - Your Ultimate Apple Watch Running Companion",
-    description: "PaceGuru - Your Apple Watch running companion. Sync, analyze, and improve your running performance.",
+    title: "PaceGuru — Apple Watch Running App for Training Load & Marathon Plans",
+    description: "Apple Watch running app with Garmin-grade training load, WorkoutKit marathon plans, VDOT pace zones, and Apple Health sync—no extra watch or account required.",
     images: ['/ograph.png'],
     creator: '@paceguru',
   },

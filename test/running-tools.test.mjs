@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { calculateHeartRateZones, estimateMaxHeartRate } from '../src/lib/heart-rate-zones.js';
-import { calculatePaceSplits, formatClock, formatPaceSeconds } from '../src/lib/pace-splits.js';
+import { calculatePaceSplits, formatClock, formatPaceSeconds, getMarathonPaceChart } from '../src/lib/pace-splits.js';
 import { TOOL_SLUGS, getToolJsonLd, getToolMetadata, toolLanguageAlternates } from '../src/lib/tools-seo.js';
 
 test('Karvonen heart rate zones match PaceGuru iOS HeartRate.swift boundaries', () => {
@@ -69,5 +69,21 @@ test('tools-seo generates valid canonicals, hreflang alternates, and JSON-LD sch
       ['WebApplication', 'FAQPage', 'BreadcrumbList'],
     );
     assert.ok(schemas[1].mainEntity.length >= 4);
+  }
+});
+
+test('getMarathonPaceChart returns 18 accurate reference targets from 2:10 to 5:00', () => {
+  const chart = getMarathonPaceChart();
+  assert.equal(chart.length, 18);
+
+  const byFinish = Object.fromEntries(chart.map((row) => [row.finishTime, row]));
+  assert.equal(byFinish['2:10:00'].paceMi, "4'57\"");
+  assert.equal(byFinish['3:00:00'].paceMi, "6'52\"");
+  assert.equal(byFinish['3:30:00'].paceMi, "8'01\"");
+  assert.equal(byFinish['4:00:00'].paceMi, "9'09\"");
+  assert.equal(byFinish['5:00:00'].paceKm, "7'07\"");
+
+  for (const row of chart) {
+    assert.equal(row.halfTime, formatClock(row.goalSeconds / 2));
   }
 });

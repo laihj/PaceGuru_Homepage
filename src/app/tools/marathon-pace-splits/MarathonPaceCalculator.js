@@ -8,6 +8,7 @@ import {
   calculatePaceSplits,
   formatClock,
   formatPaceSeconds,
+  getMarathonPaceChart,
 } from '../../../lib/pace-splits';
 import { getToolCopy, toolPath, TOOL_SLUGS } from '../../../lib/tools-seo';
 import { getAppStoreUrl } from '../../../lib/app-store';
@@ -24,7 +25,7 @@ function splitSecondsToClockInputs(totalSeconds) {
 export default function MarathonPaceCalculator({ locale = 'en' }) {
   const copy = getToolCopy(TOOL_SLUGS.splits, locale);
   const [raceKey, setRaceKey] = useState('marathon');
-  const [unit, setUnit] = useState('km');
+  const [unit, setUnit] = useState(locale === 'en' ? 'mi' : 'km');
   const [strategy, setStrategy] = useState('even');
   const [time, setTime] = useState(() => splitSecondsToClockInputs(RACE_PRESETS.marathon.defaultSeconds));
   const [copied, setCopied] = useState(false);
@@ -91,6 +92,7 @@ export default function MarathonPaceCalculator({ locale = 'en' }) {
   const altPace = result ? (unit === 'km' ? result.avgPaceMi : result.avgPaceKm) : 0;
   const unitSuffix = unit === 'km' ? '/km' : '/mi';
   const altSuffix = unit === 'km' ? '/mi' : '/km';
+  const marathonChart = useMemo(() => getMarathonPaceChart(), []);
 
   return (
     <main className={styles.page}>
@@ -343,6 +345,59 @@ export default function MarathonPaceCalculator({ locale = 'en' }) {
             </table>
           </section>
         )}
+
+        <section className={`${styles.tableSection} ${styles.noPrint}`} aria-labelledby="marathon-pace-chart-heading">
+          <div className={styles.sectionHeading}>
+            <div>
+              <p className={styles.eyebrow}>{copy.chartEyebrow}</p>
+              <h2 id="marathon-pace-chart-heading">{copy.chartTitle}</h2>
+            </div>
+            <p>{copy.chartDesc}</p>
+          </div>
+          <table className={styles.dataTable}>
+            <thead>
+              {locale === 'en' ? (
+                <tr>
+                  <th>{copy.chartColGoal}</th>
+                  <th className={styles.numCol}>{copy.chartColPaceMi}</th>
+                  <th className={styles.numCol}>{copy.chartColPaceKm}</th>
+                  <th className={styles.numCol}>{copy.chartColHalf}</th>
+                  <th className={styles.numCol}>{copy.chartCol20Mi}</th>
+                </tr>
+              ) : (
+                <tr>
+                  <th>{copy.chartColGoal}</th>
+                  <th className={styles.numCol}>{copy.chartColPaceKm}</th>
+                  <th className={styles.numCol}>{copy.chartColPaceMi}</th>
+                  <th className={styles.numCol}>{copy.chartColHalf}</th>
+                  <th className={styles.numCol}>{copy.chartCol30Km}</th>
+                </tr>
+              )}
+            </thead>
+            <tbody>
+              {marathonChart.map((row) => (
+                <tr key={row.goalSeconds}>
+                  <td><strong>{row.finishTime}</strong></td>
+                  {locale === 'en' ? (
+                    <>
+                      <td className={styles.numCol}>{row.paceMi}/mi</td>
+                      <td className={styles.numCol}>{row.paceKm}/km</td>
+                      <td className={styles.numCol}>{row.halfTime}</td>
+                      <td className={styles.numCol}>{row.split20Mi}</td>
+                    </>
+                  ) : (
+                    <>
+                      <td className={styles.numCol}>{row.paceKm}/km</td>
+                      <td className={styles.numCol}>{row.paceMi}/mi</td>
+                      <td className={styles.numCol}>{row.halfTime}</td>
+                      <td className={styles.numCol}>{row.split30Km}</td>
+                    </>
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
 
         <section className={`${styles.appCta} ${styles.noPrint}`} aria-label={copy.appCtaTitle}>
           <div className={styles.appCtaText}>
