@@ -1045,6 +1045,11 @@ export default async function LocalizedHome({ params }) {
               </a>
             </div>
             <div className="flex flex-wrap justify-center gap-6">
+              {locale === 'en' && (
+                <Link href="/training-load-apple-watch" className="hover:text-gray-300 transition-colors">
+                  Training Load
+                </Link>
+              )}
               <Link href={`/tools/vdot/${locale}`} className="hover:text-gray-300 transition-colors">
                 {locale === 'zh' ? 'VDOT 计算器' : locale === 'ja' ? 'VDOT計算機' : 'VDOT Calculator'}
               </Link>

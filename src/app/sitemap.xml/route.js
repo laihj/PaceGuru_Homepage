@@ -111,6 +111,9 @@ export async function GET() {
     });
   }
 
+  // 英文商业意图专题页
+  addUrl(`${baseUrl}/training-load-apple-watch`, today, 'monthly', '0.9');
+
   sitemap += '</urlset>';
   
   return new Response(sitemap, {

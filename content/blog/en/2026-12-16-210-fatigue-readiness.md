@@ -75,4 +75,4 @@ Numbers are only useful when you can inspect what drives them:
 
 ---
 
-PaceGuru 2.1.0 is available now on the App Store. Update today and let your fatigue and recovery forecast listen to both your training and your body: [Update PaceGuru 2.1.0 on the App Store](https://apps.apple.com/app/apple-store/id6468926049?pt=511549&ct=blog-210-fatigue&mt=8).
+PaceGuru 2.1.0 is available now on the App Store. Update today and let your fatigue and recovery forecast listen to both your training and your body: [Update PaceGuru 2.1.0 on the App Store](https://apps.apple.com/app/apple-store/id6468926049?pt=511549&ct=blog-210-fatigue&mt=8). New to PaceGuru? Read our [Apple Watch Training Load & Readiness guide](/training-load-apple-watch) to see how it compares with watchOS and Garmin.
