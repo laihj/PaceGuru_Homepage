@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { getVdotTrainingPaces, generateDaniels2QPlan } from '../src/lib/daniels-2q.js';
+import { getVdotTrainingPaces, generateDaniels2QPlan, getWeekDateRange } from '../src/lib/daniels-2q.js';
 import { daniels2QLanguageAlternates, getDaniels2QJsonLd, getDaniels2QMetadata } from '../src/lib/daniels-2q-seo.js';
 
 test('getVdotTrainingPaces orders zones strictly from fastest (R) to slowest (E_slow)', () => {
@@ -36,7 +36,31 @@ test('generateDaniels2QPlan builds 18 weeks and conserves Q1 + Q2 + Easy pool', 
     const raceWeek = plan.weeks[17];
     assert.equal(raceWeek.isRaceWeek, true);
     assert.equal(raceWeek.q1.totalDistance, unit === 'mi' ? 26.2 : 42.2);
+
+    const week1 = plan.weeks[0];
+    assert.equal(week1.q1.titleKey, 'longAerobicBase');
+    assert.ok(week1.q1.segments.every((seg) => seg.zone === 'E'));
+    assert.ok(week1.q2.segments.some((seg) => seg.zone === 'T'));
   }
+});
+
+test('getWeekDateRange computes exact UTC 18-week calendar windows from race date', () => {
+  const w18 = getWeekDateRange('2026-10-18', 18);
+  assert.deepEqual(w18, {
+    startIso: '2026-10-12',
+    endIso: '2026-10-18',
+    raceIso: '2026-10-18',
+  });
+
+  const w1 = getWeekDateRange('2026-10-18', 1);
+  assert.deepEqual(w1, {
+    startIso: '2026-06-15',
+    endIso: '2026-06-21',
+    raceIso: '2026-10-18',
+  });
+
+  assert.equal(getWeekDateRange('', 1), null);
+  assert.equal(getWeekDateRange('2026-02-30', 1), null);
 });
 
 test('daniels-2q-seo generates valid canonicals, hreflang alternates, and JSON-LD schemas', () => {

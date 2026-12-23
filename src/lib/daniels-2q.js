@@ -194,6 +194,18 @@ export function generateDaniels2QPlan({
       q1 = buildWorkout('Q1', 'raceDay', [
         { zone: 'M', distance: marathonDistance },
       ], marathonDistance);
+    } else if (weekNumber === 1) {
+      // Gentle ramp-in: keep Week 1 Q1 as a pure aerobic long run; only introduce T midweek (Q2).
+      q1 = buildWorkout('Q1', 'longAerobicBase', [
+        { zone: 'E', distance: Math.max(isKm ? 12 : 8, roundHalf(q1Cap * 0.9)) },
+      ]);
+
+      const q2T = Math.max(isKm ? 1.5 : 1, Math.floor((tBudget * 0.75) / 2 * 2) / 2);
+      q2 = buildWorkout('Q2', 'thresholdCruise', [
+        { zone: 'E', distance: warmupBase },
+        { zone: 'T', distance: q2T, reps: 2, restMin: 2 },
+        { zone: 'E', distance: cooldownBase },
+      ]);
     } else if (phase === 'base') {
       // Foundation: aerobic endurance + controlled Threshold cruise intervals
       const tReps = 2;
@@ -325,5 +337,34 @@ export function generateDaniels2QPlan({
     runDays: numericDays,
     paces,
     weeks,
+  };
+}
+
+export function getWeekDateRange(raceDateStr, weekNumber) {
+  if (typeof raceDateStr !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(raceDateStr)) {
+    return null;
+  }
+  const week = Number(weekNumber);
+  if (!Number.isInteger(week) || week < 1 || week > 18) return null;
+
+  const [year, month, day] = raceDateStr.split('-').map(Number);
+  const raceUtc = new Date(Date.UTC(year, month - 1, day));
+  if (
+    raceUtc.getUTCFullYear() !== year
+    || raceUtc.getUTCMonth() !== month - 1
+    || raceUtc.getUTCDate() !== day
+  ) {
+    return null;
+  }
+
+  const msPerDay = 86400000;
+  const endUtc = new Date(raceUtc.getTime() - (18 - week) * 7 * msPerDay);
+  const startUtc = new Date(endUtc.getTime() - 6 * msPerDay);
+
+  const toIso = (d) => d.toISOString().slice(0, 10);
+  return {
+    startIso: toIso(startUtc),
+    endIso: toIso(endUtc),
+    raceIso: toIso(raceUtc),
   };
 }

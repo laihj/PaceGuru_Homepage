@@ -281,6 +281,83 @@
   margin-top: 10px;
 }
 
+.dateRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.dateInput {
+  border: 1px solid var(--tool-line);
+  border-radius: 10px;
+  background: #fff;
+  padding: 7px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tool-ink);
+  font-family: inherit;
+}
+
+.clearBtn {
+  border: 0;
+  background: transparent;
+  color: var(--tool-muted);
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  padding: 4px 6px;
+}
+
+.clearBtn:hover {
+  color: var(--tool-accent-deep);
+  text-decoration: underline;
+}
+
+.fieldHint {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--tool-muted);
+}
+
+.prereqNote {
+  margin: 12px 0 4px;
+  padding: 11px 14px;
+  border-left: 3px solid var(--tool-accent);
+  background: rgba(129, 114, 173, 0.08);
+  border-radius: 0 10px 10px 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--tool-ink);
+}
+
+.dateBadge {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--tool-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.paceChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.paceChip {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #dfdbe9;
+  background: #fff;
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 11px;
+  font-weight: 650;
+  color: var(--tool-accent-deep);
+  font-variant-numeric: tabular-nums;
+}
+
 @media (max-width: 900px) {
   .paceGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

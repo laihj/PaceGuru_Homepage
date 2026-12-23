@@ -6,6 +6,7 @@ import {
   PEAK_PRESETS,
   WEEK_PHASES,
   generateDaniels2QPlan,
+  getWeekDateRange,
 } from '../../../lib/daniels-2q';
 import { getVdotForRace } from '../../../lib/vdot';
 import { daniels2QPath, getDaniels2QCopy } from '../../../lib/daniels-2q-seo';
@@ -25,6 +26,39 @@ function formatDist(val) {
   return Number.isInteger(val) ? String(val) : val.toFixed(1);
 }
 
+function formatShortDate(iso, locale) {
+  const [year, month, day] = iso.split('-').map(Number);
+  const dt = new Date(Date.UTC(year, month - 1, day));
+  const loc = locale === 'zh' ? 'zh-CN' : locale === 'ja' ? 'ja-JP' : 'en-US';
+  return new Intl.DateTimeFormat(loc, {
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  }).format(dt);
+}
+
+function getWorkoutPaceChips(workout, paces, unit) {
+  const unitSuffix = `/${unit}`;
+  const seen = new Set();
+  const chips = [];
+  for (const seg of workout.segments) {
+    if (seen.has(seg.zone)) continue;
+    seen.add(seg.zone);
+    if (seg.zone === 'E') {
+      chips.push(`E ${paces.easyFast[unit]}–${paces.easySlow[unit]}${unitSuffix}`);
+    } else if (seg.zone === 'M') {
+      chips.push(`M ${paces.marathon[unit]}${unitSuffix}`);
+    } else if (seg.zone === 'T') {
+      chips.push(`T ${paces.threshold[unit]}${unitSuffix}`);
+    } else if (seg.zone === 'I') {
+      chips.push(`I ${paces.interval[unit]}${unitSuffix}`);
+    } else if (seg.zone === 'R') {
+      chips.push(`R ${paces.repetition[unit]}${unitSuffix}`);
+    }
+  }
+  return chips;
+}
+
 export default function Daniels2QCalculator({ locale = 'en' }) {
   const copy = getDaniels2QCopy(locale);
   const defaultUnit = locale === 'en' ? 'mi' : 'km';
@@ -36,6 +70,7 @@ export default function Daniels2QCalculator({ locale = 'en' }) {
   const [unit, setUnit] = useState(defaultUnit);
   const [peakMileage, setPeakMileage] = useState(defaultUnit === 'mi' ? 55 : 90);
   const [runDays, setRunDays] = useState(5);
+  const [raceDate, setRaceDate] = useState('');
   const [phaseFilter, setPhaseFilter] = useState('all');
   const [copied, setCopied] = useState(false);
 
@@ -103,9 +138,11 @@ export default function Daniels2QCalculator({ locale = 'en' }) {
       `PaceGuru Daniels 2Q-Style 18-Week Plan | VDOT ${plan.paces.vdot} | Peak ${plan.peakMileage} ${u}/wk`,
       `Paces (/${u}): E ${plan.paces.easyFast[u]}–${plan.paces.easySlow[u]} | M ${plan.paces.marathon[u]} | T ${plan.paces.threshold[u]} | I ${plan.paces.interval[u]} | R ${plan.paces.repetition[u]}`,
       '',
-      ...plan.weeks.map(
-        (w) => `W${w.week} (${w.weeklyTarget} ${u}): Q1 ${w.q1.summary} | Q2 ${w.q2.summary} | Easy pool ${w.easyPool} ${u}`,
-      ),
+      ...plan.weeks.map((w) => {
+        const range = getWeekDateRange(raceDate, w.week);
+        const datePart = range ? ` [${range.startIso} – ${range.endIso}]` : '';
+        return `W${w.week}${datePart} (${w.weeklyTarget} ${u}): Q1 ${w.q1.summary} | Q2 ${w.q2.summary} | Easy pool ${w.easyPool} ${u}`;
+      }),
     ];
     try {
       await navigator.clipboard.writeText(lines.join('\n'));
@@ -318,6 +355,31 @@ export default function Daniels2QCalculator({ locale = 'en' }) {
                 ))}
               </div>
             </div>
+
+            <div className={toolStyles.fieldGroup}>
+              <label className={toolStyles.fieldLabel} htmlFor="daniels-race-date">
+                {copy.raceDateLabel}
+              </label>
+              <div className={styles.dateRow}>
+                <input
+                  id="daniels-race-date"
+                  type="date"
+                  value={raceDate}
+                  onChange={(e) => setRaceDate(e.target.value)}
+                  className={styles.dateInput}
+                />
+                {raceDate && (
+                  <button
+                    type="button"
+                    className={styles.clearBtn}
+                    onClick={() => setRaceDate('')}
+                  >
+                    {copy.raceDateClear}
+                  </button>
+                )}
+              </div>
+              <p className={styles.fieldHint}>{copy.raceDateHint}</p>
+            </div>
           </div>
 
           <div className={toolStyles.resultPanel} aria-live="polite">
@@ -399,6 +461,8 @@ export default function Daniels2QCalculator({ locale = 'en' }) {
                 <p>{copy.scheduleDesc}</p>
               </div>
 
+              <p className={styles.prereqNote}>{copy.prereqNote}</p>
+
               <div className={`${toolStyles.tableActions} ${toolStyles.noPrint}`}>
                 <button type="button" className={toolStyles.actionBtn} onClick={handleCopy}>
                   {copied ? copy.copiedBtn : copy.copyBtn}
@@ -435,61 +499,83 @@ export default function Daniels2QCalculator({ locale = 'en' }) {
               </div>
 
               <div className={styles.weeksList}>
-                {visibleWeeks.map((week) => (
-                  <article
-                    key={week.week}
-                    className={`${styles.weekCard} ${week.isRaceWeek ? styles.weekCardRace : ''}`}
-                  >
-                    <div className={styles.weekHeader}>
-                      <div className={styles.weekTitleGroup}>
-                        <h3 className={styles.weekNumber}>
-                          {locale === 'zh' || locale === 'ja'
-                            ? `${copy.weekPrefix} ${week.week} 周`
-                            : `${copy.weekPrefix} ${week.week}`}
-                        </h3>
-                        <span className={styles.phaseBadge}>{copy.phaseNames[week.phase]}</span>
-                      </div>
-                      <span className={styles.weekTarget}>
-                        {copy.weeklyTotalLabel}: {formatDist(week.weeklyTarget)} {unit}
-                      </span>
-                    </div>
+                {visibleWeeks.map((week) => {
+                  const range = getWeekDateRange(raceDate, week.week);
+                  const q1Chips = getWorkoutPaceChips(week.q1, plan.paces, unit);
+                  const q2Chips = getWorkoutPaceChips(week.q2, plan.paces, unit);
 
-                    <div className={styles.weekGrid}>
-                      <div className={styles.workoutBox}>
-                        <div className={styles.boxLabelRow}>
-                          <span className={styles.boxTag}>{copy.q1Badge}</span>
-                          <span className={styles.boxTotal}>{formatDist(week.q1.totalDistance)} {unit}</span>
+                  return (
+                    <article
+                      key={week.week}
+                      className={`${styles.weekCard} ${week.isRaceWeek ? styles.weekCardRace : ''}`}
+                    >
+                      <div className={styles.weekHeader}>
+                        <div className={styles.weekTitleGroup}>
+                          <h3 className={styles.weekNumber}>
+                            {locale === 'zh' || locale === 'ja'
+                              ? `${copy.weekPrefix} ${week.week} 周`
+                              : `${copy.weekPrefix} ${week.week}`}
+                          </h3>
+                          <span className={styles.phaseBadge}>{copy.phaseNames[week.phase]}</span>
+                          {range && (
+                            <span className={styles.dateBadge}>
+                              {formatShortDate(range.startIso, locale)} – {formatShortDate(range.endIso, locale)}
+                              {week.isRaceWeek ? ` · ${copy.raceDayLabel}: ${formatShortDate(range.raceIso, locale)}` : ''}
+                            </span>
+                          )}
                         </div>
-                        <p className={styles.workoutTitle}>{copy.workoutTitles[week.q1.titleKey]}</p>
-                        <p className={styles.workoutFormula}>{week.q1.summary}</p>
-                      </div>
-
-                      <div className={styles.workoutBox}>
-                        <div className={styles.boxLabelRow}>
-                          <span className={styles.boxTag}>{copy.q2Badge}</span>
-                          <span className={styles.boxTotal}>{formatDist(week.q2.totalDistance)} {unit}</span>
-                        </div>
-                        <p className={styles.workoutTitle}>{copy.workoutTitles[week.q2.titleKey]}</p>
-                        <p className={styles.workoutFormula}>{week.q2.summary}</p>
+                        <span className={styles.weekTarget}>
+                          {copy.weeklyTotalLabel}: {formatDist(week.weeklyTarget)} {unit}
+                        </span>
                       </div>
 
-                      <div className={styles.easyPoolBox}>
-                        <div className={styles.boxLabelRow}>
-                          <span className={styles.boxTag}>{copy.easyPoolLabel}</span>
-                          <span className={styles.boxTotal}>{formatDist(week.easyPool)} {unit}</span>
+                      <div className={styles.weekGrid}>
+                        <div className={styles.workoutBox}>
+                          <div className={styles.boxLabelRow}>
+                            <span className={styles.boxTag}>{copy.q1Badge}</span>
+                            <span className={styles.boxTotal}>{formatDist(week.q1.totalDistance)} {unit}</span>
+                          </div>
+                          <p className={styles.workoutTitle}>{copy.workoutTitles[week.q1.titleKey]}</p>
+                          <p className={styles.workoutFormula}>{week.q1.summary}</p>
+                          <div className={styles.paceChips}>
+                            {q1Chips.map((chip) => (
+                              <span key={chip} className={styles.paceChip}>{chip}</span>
+                            ))}
+                          </div>
                         </div>
-                        <p className={styles.easySplitText}>
-                          {week.isRaceWeek
-                            ? copy.raceWeekNote
-                            : `${copy.suggestedSplitLabel}: ${week.suggestedEasyRuns.map((d) => `${formatDist(d)} ${unit}`).join(' · ')}`}
-                        </p>
-                        {!week.isRaceWeek && (
-                          <p className={styles.easySplitText}>{copy.restDayNote}</p>
-                        )}
+
+                        <div className={styles.workoutBox}>
+                          <div className={styles.boxLabelRow}>
+                            <span className={styles.boxTag}>{copy.q2Badge}</span>
+                            <span className={styles.boxTotal}>{formatDist(week.q2.totalDistance)} {unit}</span>
+                          </div>
+                          <p className={styles.workoutTitle}>{copy.workoutTitles[week.q2.titleKey]}</p>
+                          <p className={styles.workoutFormula}>{week.q2.summary}</p>
+                          <div className={styles.paceChips}>
+                            {q2Chips.map((chip) => (
+                              <span key={chip} className={styles.paceChip}>{chip}</span>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className={styles.easyPoolBox}>
+                          <div className={styles.boxLabelRow}>
+                            <span className={styles.boxTag}>{copy.easyPoolLabel}</span>
+                            <span className={styles.boxTotal}>{formatDist(week.easyPool)} {unit}</span>
+                          </div>
+                          <p className={styles.easySplitText}>
+                            {week.isRaceWeek
+                              ? copy.raceWeekNote
+                              : `${copy.suggestedSplitLabel}: ${week.suggestedEasyRuns.map((d) => `${formatDist(d)} ${unit}`).join(' · ')}`}
+                          </p>
+                          {!week.isRaceWeek && (
+                            <p className={styles.easySplitText}>{copy.restDayNote}</p>
+                          )}
+                        </div>
                       </div>
-                    </div>
-                  </article>
-                ))}
+                    </article>
+                  );
+                })}
               </div>
             </section>
           </>
