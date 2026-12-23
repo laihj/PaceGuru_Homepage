@@ -118,21 +118,6 @@ export function formatPaceSeconds(secPerUnit) {
   return `${minutes}'${String(seconds).padStart(2, '0')}"`;
 }
 
-function roundWithExactSum(rawValues, targetSum) {
-  const floors = rawValues.map((v) => Math.floor(v));
-  let remainder = Math.round(targetSum) - floors.reduce((sum, v) => sum + v, 0);
-  const order = rawValues
-    .map((v, idx) => ({ idx, frac: v - floors[idx] }))
-    .sort((a, b) => b.frac - a.frac);
-
-  const result = [...floors];
-  for (let i = 0; i < order.length && remainder > 0; i += 1) {
-    result[order[i].idx] += 1;
-    remainder -= 1;
-  }
-  return result;
-}
-
 export function calculatePaceSplits({
   raceKey = 'marathon',
   totalSeconds,
@@ -174,15 +159,16 @@ export function calculatePaceSplits({
   });
   const weightSum = rawWeights.reduce((acc, w) => acc + w, 0);
   const rawDurations = rawWeights.map((w) => (secs * w) / weightSum);
-  const roundedDurations = roundWithExactSum(rawDurations, secs);
 
-  let cumulative = 0;
+  let prevCumulative = 0;
   let rawCumulative = 0;
   const splits = segments.map((seg, idx) => {
-    const duration = roundedDurations[idx];
     const rawDur = rawDurations[idx];
-    cumulative += duration;
+    const rawStartCumulative = rawCumulative;
     rawCumulative += rawDur;
+    const cumulativeSeconds = idx === segments.length - 1 ? secs : Math.round(rawCumulative);
+    const splitSeconds = cumulativeSeconds - prevCumulative;
+    prevCumulative = cumulativeSeconds;
     const paceSec = rawDur / seg.length;
     return {
       index: seg.index,
@@ -190,10 +176,10 @@ export function calculatePaceSplits({
       endDist: seg.endDist,
       length: seg.length,
       isPartial: seg.isPartial,
-      splitSeconds: duration,
+      splitSeconds,
       paceSeconds: Math.round(paceSec),
-      cumulativeSeconds: cumulative,
-      rawStartCumulative: rawCumulative - rawDur,
+      cumulativeSeconds,
+      rawStartCumulative,
       rawEndCumulative: rawCumulative,
     };
   });

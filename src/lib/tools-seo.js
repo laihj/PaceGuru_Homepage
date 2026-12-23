@@ -341,7 +341,7 @@ const SPLITS_COPY = {
     faqs: [
       {
         q: 'What pace do I need for a sub-4:00 or sub-3:30 marathon?',
-        a: 'A 4:00:00 marathon averages 5\'41"/km (9\'09"/mi). A 3:30:00 marathon averages 4\'58"/km (8\'00"/mi). A 3:00:00 marathon averages 4\'15"/km (6\'51"/mi).',
+        a: 'A 4:00:00 marathon averages 5\'41"/km (9\'09"/mi). A 3:30:00 marathon averages 4\'59"/km (8\'01"/mi). A 3:00:00 marathon averages 4\'16"/km (6\'52"/mi).',
       },
       {
         q: 'Should beginners use even splits or negative splits?',
@@ -442,7 +442,7 @@ const SPLITS_COPY = {
     faqs: [
       {
         q: '全马破三、破 330、破四分别需要什么配速？',
-        a: '全马 3:00:00 平均配速约 4\'15"/km；3:30:00 约 4\'58"/km；4:00:00 约 5\'41"/km。点击上方快捷目标即可查看逐公里分段。',
+        a: '全马 3:00:00 平均配速约 4\'16"/km（6\'52"/mi）；3:30:00 约 4\'59"/km（8\'01"/mi）；4:00:00 约 5\'41"/km（9\'09"/mi）。点击上方快捷目标即可查看逐公里分段。',
       },
       {
         q: '为什么比赛时手表显示距离经常比 42.195 公里多出几百米？',
@@ -543,7 +543,7 @@ const SPLITS_COPY = {
     faqs: [
       {
         q: 'サブ4・サブ3.5・サブ3の平均ペースはいくつですか？',
-        a: 'サブ4（4:00:00）は約 5\'41"/km、サブ3.5（3:30:00）は約 4\'58"/km、サブ3（3:00:00）は約 4\'15"/km です。',
+        a: 'サブ4（4:00:00）は約 5\'41"/km（9\'09"/mi）、サブ3.5（3:30:00）は約 4\'59"/km（8\'01"/mi）、サブ3（3:00:00）は約 4\'16"/km（6\'52"/mi）です。',
       },
       {
         q: '本番で GPS ウォッチの距離が 42.195km より長く出るのはなぜ？',
