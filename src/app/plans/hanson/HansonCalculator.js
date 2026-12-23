@@ -50,6 +50,15 @@ const texts = {
       },
     ],
     relatedTitle: "相关免费跑步工具",
+    quickTableTitle: "常见目标完赛时间配速速查表（min/km）",
+    quickTableCols: ["完赛目标", "轻松跑", "LSD 长距离", "马拉松节奏", "力量跑", "10K 速度"],
+    compareTitle: "汉森训练法 vs. 丹尼尔斯 / 菲茨格（Pfitzinger）",
+    compareCols: ["对比维度", "汉森（Hansons）", "丹尼尔斯（Jack Daniels）", "菲茨格（Pfitzinger）"],
+    compareRows: [
+      ["最长单次长距离", "16 英里（约 26 km）", "约 20 英里或 2.5 小时", "20–22 英里（约 32–35 km）"],
+      ["周训练结构", "每周 6 天跑，靠累积疲劳模拟后半程", "按 VDOT 划分 E/M/T/I/R 精准配速", "偏高跑量耐力，强调中长距离与乳酸阈值"],
+      ["适合跑者", "喜欢稳定作息、想降低超长拉练伤病风险", "习惯按比赛成绩反推配速区间", "已具备较高周跑量底座的进阶全马跑者"],
+    ],
     relatedTools: [
       { title: "马拉松配速分段表", desc: "生成 5K–全马每公里匀速或负分段配速手环", href: "/tools/marathon-pace-splits/zh", external: false },
       { title: "心率区间计算器", desc: "按 Karvonen 储备心率法精确划分 5 大训练区间", href: "/tools/heart-rate-zones/zh", external: false },
@@ -92,11 +101,21 @@ const texts = {
         a: "You can use the free web calculator to pick your goal pace and preview all 18 weeks, or open PaceGuru on iPhone to push structured workouts and target pace zones directly to Apple Watch via WorkoutKit.",
       },
     ],
-    relatedTitle: "More Free Running Tools",
+    relatedTitle: "More Free Running Tools & Guides",
+    quickTableTitle: "Popular Hansons Marathon Goal Paces (min/km)",
+    quickTableCols: ["Goal Time", "Easy", "Long Run", "Tempo (MP)", "Strength", "10K Speed"],
+    compareTitle: "Hansons vs. Jack Daniels & Pfitzinger",
+    compareCols: ["Factor", "Hansons Method", "Jack Daniels (2Q)", "Pfitzinger (18/55+)"],
+    compareRows: [
+      ["Peak Long Run", "16 miles (~26 km)", "~20 miles or 2.5 hrs", "20–22 miles (~32–35 km)"],
+      ["Weekly Structure", "6 days/wk cumulative fatigue model", "VDOT-based E/M/T/I/R quality sessions", "Higher aerobic volume + mid-long & LT runs"],
+      ["Best For", "Consistent runners reducing 20-mi recovery cost", "Runners who love formula-driven pace zones", "Experienced marathoners with high mileage base"],
+    ],
     relatedTools: [
       { title: "Marathon Pace Chart & Splits", desc: "Build printable even or negative-split pacing bands for 5K to Full Marathon", href: "/tools/marathon-pace-splits/en", external: false },
       { title: "Heart Rate Zone Calculator", desc: "Calculate 5 Karvonen heart rate reserve training zones matching PaceGuru", href: "/tools/heart-rate-zones/en", external: false },
       { title: "VDOT Running Calculator", desc: "Estimate Jack Daniels VDOT fitness and E/M/T/I/R training paces", href: "/tools/vdot/en", external: false },
+      { title: "Training Load on Apple Watch", desc: "Track cumulative fatigue & 8-day recovery for your 18-week Hansons block", href: "/training-load-apple-watch", external: false },
     ],
   }
 };
@@ -267,6 +286,61 @@ export default function HansonCalculator({ locale, paceData }) {
             </section>
 
             <section className="rounded-xl border border-gray-200 bg-white p-6">
+              <h2 className="mb-4 text-xl font-bold text-gray-900">{t.quickTableTitle}</h2>
+              <div className="overflow-x-auto">
+                <table className="min-w-full border-collapse text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-gray-200 bg-gray-50 text-gray-700">
+                      {t.quickTableCols.map((col) => (
+                        <th key={col} className="px-3 py-2.5 font-semibold whitespace-nowrap">{col}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-gray-100 text-gray-700">
+                    {paceData
+                      .filter((row) => ['03:00:00', '03:15:00', '03:30:00', '03:45:00', '04:00:00', '04:30:00'].includes(row.full))
+                      .reverse()
+                      .map((row) => (
+                        <tr key={row.full}>
+                          <td className="px-3 py-2.5 font-semibold text-gray-900 whitespace-nowrap">{row.full}</td>
+                          <td className="px-3 py-2.5 whitespace-nowrap">{row.easyfast}–{row.easyslow}</td>
+                          <td className="px-3 py-2.5 whitespace-nowrap">{row.lsd}</td>
+                          <td className="px-3 py-2.5 font-medium text-[#5b4d87] whitespace-nowrap">{row.tempo}</td>
+                          <td className="px-3 py-2.5 whitespace-nowrap">{row.strenght}</td>
+                          <td className="px-3 py-2.5 whitespace-nowrap">{row.ten}</td>
+                        </tr>
+                      ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section className="rounded-xl border border-gray-200 bg-gray-50/70 p-6">
+              <h2 className="mb-4 text-xl font-bold text-gray-900">{t.compareTitle}</h2>
+              <div className="overflow-x-auto">
+                <table className="min-w-full border-collapse text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-gray-200 bg-white text-gray-700">
+                      {t.compareCols.map((col) => (
+                        <th key={col} className="px-3 py-2.5 font-semibold whitespace-nowrap">{col}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-gray-200 bg-white text-gray-700">
+                    {t.compareRows.map((cells) => (
+                      <tr key={cells[0]} className="align-top">
+                        <td className="px-3 py-2.5 font-semibold text-gray-900 whitespace-nowrap">{cells[0]}</td>
+                        <td className="px-3 py-2.5 text-[#5b4d87] font-medium">{cells[1]}</td>
+                        <td className="px-3 py-2.5">{cells[2]}</td>
+                        <td className="px-3 py-2.5">{cells[3]}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section className="rounded-xl border border-gray-200 bg-white p-6">
               <h2 className="mb-4 text-xl font-bold text-gray-900">{t.faqTitle}</h2>
               <div className="space-y-4">
                 {t.faqs.map((faq) => (
@@ -280,7 +354,7 @@ export default function HansonCalculator({ locale, paceData }) {
 
             <section>
               <h2 className="mb-4 text-xl font-bold text-gray-900">{t.relatedTitle}</h2>
-              <div className="grid gap-4 sm:grid-cols-3">
+              <div className={`grid gap-4 ${t.relatedTools.length >= 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-3'}`}>
                 {t.relatedTools.map((tool) =>
                   tool.external ? (
                     <a

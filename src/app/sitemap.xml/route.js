@@ -113,6 +113,8 @@ export async function GET() {
 
   // 英文商业意图专题页
   addUrl(`${baseUrl}/training-load-apple-watch`, today, 'monthly', '0.9');
+  addUrl(`${baseUrl}/apple-watch-vs-garmin-for-running`, today, 'monthly', '0.9');
+  addUrl(`${baseUrl}/best-running-apps-for-apple-watch`, today, 'monthly', '0.9');
 
   sitemap += '</urlset>';
   

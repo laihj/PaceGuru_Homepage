@@ -128,6 +128,16 @@ const FAQS = [
 
 const RELATED_ITEMS = [
   {
+    title: 'Apple Watch vs. Garmin for Running',
+    desc: 'Honest 7-category comparison covering battery, buttons, GPS, training load & plans.',
+    href: '/apple-watch-vs-garmin-for-running',
+  },
+  {
+    title: 'Best Running Apps for Apple Watch',
+    desc: 'Compare PaceGuru, Apple Workout, WorkOutDoors, Strava, NRC & Runna by runner type.',
+    href: '/best-running-apps-for-apple-watch',
+  },
+  {
     title: 'VDOT Running Calculator',
     desc: 'Estimate Jack Daniels VDOT score, equivalent race times, and E/M/T/I/R paces.',
     href: '/tools/vdot/en',
