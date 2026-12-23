@@ -11,6 +11,7 @@ const LOCALIZABLE_PATHS = new Set([
   '/tools/heart-rate-zones',
   '/tools/marathon-pace-splits',
   '/tools/vdot',
+  '/tools/daniels-2q',
 ]);
 
 // 语言优先级：用户手动选过的 cookie > Accept-Language > 英文

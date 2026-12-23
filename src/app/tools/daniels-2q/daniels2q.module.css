@@ -1,0 +1,299 @@
+.paceGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.paceCard {
+  border: 1px solid var(--tool-line);
+  border-radius: 16px;
+  background: #fff;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.paceZoneCode {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  border-radius: 999px;
+  background: rgba(129, 114, 173, 0.14);
+  color: var(--tool-accent-deep);
+  font-size: 11px;
+  font-weight: 760;
+  padding: 3px 9px;
+  letter-spacing: 0.04em;
+}
+
+.paceValue {
+  font-size: 22px;
+  font-weight: 780;
+  letter-spacing: -0.03em;
+  color: var(--tool-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.paceDesc {
+  margin: 0;
+  font-size: 12px;
+  color: var(--tool-muted);
+  line-height: 1.4;
+}
+
+.phaseBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 22px;
+}
+
+.phasePill,
+.phasePillActive {
+  border: 1px solid var(--tool-line);
+  background: #fff;
+  color: var(--tool-ink);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.phasePill:hover {
+  border-color: var(--tool-accent);
+}
+
+.phasePillActive {
+  background: var(--tool-accent-deep);
+  border-color: var(--tool-accent-deep);
+  color: #fff;
+}
+
+.weeksList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.weekCard {
+  border: 1px solid var(--tool-line);
+  border-radius: 18px;
+  background: #fff;
+  padding: 18px 20px;
+}
+
+.weekCardRace {
+  border-color: var(--tool-accent);
+  background: rgba(129, 114, 173, 0.06);
+}
+
+.weekHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #ece9e1;
+  margin-bottom: 14px;
+}
+
+.weekTitleGroup {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.weekNumber {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 780;
+  color: var(--tool-ink);
+}
+
+.phaseBadge {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--tool-accent-deep);
+  background: rgba(129, 114, 173, 0.12);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+.weekTarget {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tool-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.weekGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.workoutBox,
+.easyPoolBox {
+  border: 1px solid #ebe8df;
+  border-radius: 12px;
+  background: #faf9f5;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.easyPoolBox {
+  background: #f5f3fb;
+  border-color: rgba(129, 114, 173, 0.25);
+}
+
+.boxLabelRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.boxTag {
+  font-size: 11px;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--tool-accent-deep);
+}
+
+.boxTotal {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--tool-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.workoutTitle {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tool-ink);
+}
+
+.workoutFormula {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tool-accent-deep);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  line-height: 1.45;
+}
+
+.easySplitText {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--tool-muted);
+  line-height: 1.45;
+}
+
+.summaryStatGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.summaryStatCard {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.summaryStatLabel {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #cbc7dd;
+}
+
+.summaryStatValue {
+  margin: 6px 0 0;
+  font-size: 28px;
+  font-weight: 800;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.vdotRangeRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.vdotSlider {
+  flex: 1;
+  accent-color: var(--tool-accent);
+}
+
+.vdotNumberBadge {
+  min-width: 56px;
+  text-align: center;
+  border: 1px solid var(--tool-line);
+  background: #fff;
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-weight: 760;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.peakControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.peakInput {
+  width: 88px;
+  border: 1px solid var(--tool-line);
+  border-radius: 10px;
+  background: #fff;
+  padding: 7px 10px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--tool-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.daysRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+@media (max-width: 900px) {
+  .paceGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .weekGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .weekCard {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

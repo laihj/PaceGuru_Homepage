@@ -104,7 +104,7 @@ export async function GET() {
 
   // 免费跑步 SEO 工具（心率区间计算器 / 马拉松配速分段表 / VDOT 跑力计算器）
   const today = new Date().toISOString().split('T')[0];
-  for (const toolSlug of ['heart-rate-zones', 'marathon-pace-splits', 'vdot']) {
+  for (const toolSlug of ['heart-rate-zones', 'marathon-pace-splits', 'vdot', 'daniels-2q']) {
     const toolAlternates = alternatesFor(locale => `${baseUrl}/tools/${toolSlug}/${locale}`);
     locales.forEach(locale => {
       addUrl(`${baseUrl}/tools/${toolSlug}/${locale}`, today, 'monthly', '0.9', toolAlternates);

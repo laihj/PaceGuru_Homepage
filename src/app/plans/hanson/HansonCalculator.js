@@ -63,6 +63,7 @@ const texts = {
       { title: "马拉松配速分段表", desc: "生成 5K–全马每公里匀速或负分段配速手环", href: "/tools/marathon-pace-splits/zh", external: false },
       { title: "心率区间计算器", desc: "按 Karvonen 储备心率法精确划分 5 大训练区间", href: "/tools/heart-rate-zones/zh", external: false },
       { title: "VDOT 跑力计算器", desc: "用近期比赛成绩反推跑力值与 E/M/T/I/R 配速", href: "/tools/vdot/zh", external: false },
+      { title: "丹尼尔斯 2Q 计划生成器", desc: "按当前 VDOT 与周跑量生成灵活的 18 周 Q1/Q2 课表", href: "/tools/daniels-2q/zh", external: false },
     ],
   },
   en: {
@@ -115,6 +116,7 @@ const texts = {
       { title: "Marathon Pace Chart & Splits", desc: "Build printable even or negative-split pacing bands for 5K to Full Marathon", href: "/tools/marathon-pace-splits/en", external: false },
       { title: "Heart Rate Zone Calculator", desc: "Calculate 5 Karvonen heart rate reserve training zones matching PaceGuru", href: "/tools/heart-rate-zones/en", external: false },
       { title: "VDOT Running Calculator", desc: "Estimate Jack Daniels VDOT fitness and E/M/T/I/R training paces", href: "/tools/vdot/en", external: false },
+      { title: "Daniels 2Q Plan Generator", desc: "Build a flexible 18-week Q1/Q2 marathon plan from your VDOT", href: "/tools/daniels-2q/en", external: false },
       { title: "Training Load on Apple Watch", desc: "Track cumulative fatigue & 8-day recovery for your 18-week Hansons block", href: "/training-load-apple-watch", external: false },
     ],
   }

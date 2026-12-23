@@ -1067,6 +1067,9 @@ export default async function LocalizedHome({ params }) {
               <Link href={`/tools/marathon-pace-splits/${locale}`} className="hover:text-gray-300 transition-colors">
                 {locale === 'zh' ? '马拉松配速表' : locale === 'ja' ? 'マラソンペース表' : 'Marathon Pace Chart'}
               </Link>
+              <Link href={`/tools/daniels-2q/${locale}`} className="hover:text-gray-300 transition-colors">
+                {locale === 'zh' ? '丹尼尔斯 2Q 计划' : locale === 'ja' ? 'ダニエルズ 2Q 計画' : 'Daniels 2Q Plan'}
+              </Link>
               <a href={`/plans/hanson?lang=${locale === 'zh' ? 'zh' : 'en'}`} className="hover:text-gray-300 transition-colors">
                 {locale === 'zh' ? '汉森马拉松计划' : locale === 'ja' ? 'ハンソン・マラソン計画' : 'Hansons Marathon Plan'}
               </a>
