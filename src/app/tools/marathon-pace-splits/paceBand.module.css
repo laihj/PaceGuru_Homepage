@@ -1,0 +1,197 @@
+.bandSheet {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: auto;
+    margin: 10mm;
+  }
+
+  .bandSheet {
+    display: block;
+    background: #fff;
+    color: #111;
+    font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .bandSheetHeader {
+    margin-bottom: 5mm;
+    padding-bottom: 2.5mm;
+    border-bottom: 0.3mm solid #ccc;
+  }
+
+  .bandSheetTitle {
+    margin: 0;
+    font-size: 12pt;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #111;
+  }
+
+  .bandSheetSummary {
+    margin: 1mm 0 0;
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 8.5pt;
+    color: #20202a;
+  }
+
+  .bandSheetInstructions {
+    margin: 1mm 0 0;
+    font-size: 7.5pt;
+    color: #555;
+  }
+
+  .bandsRow {
+    display: flex;
+    align-items: flex-start;
+    gap: 14mm;
+  }
+
+  .bandCutGuide {
+    border: 0.35mm dashed #555;
+    padding: 1mm;
+    background: #fff;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .band {
+    display: flex;
+    flex-direction: column;
+    border: 0.4mm solid #20202a;
+    background: #fff;
+    min-height: 205mm;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .bandSingle {
+    width: 30mm;
+  }
+
+  .bandDouble {
+    width: 44mm;
+  }
+
+  .bandHeader {
+    background: #20202a;
+    color: #fff;
+    padding: 2mm 1.8mm;
+    text-align: center;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .bandBrand {
+    margin: 0;
+    font-size: 6pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #d8d2ea;
+  }
+
+  .bandGoal {
+    margin: 0.6mm 0;
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 11.5pt;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+    color: #fff;
+  }
+
+  .bandMeta {
+    margin: 0;
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 6.5pt;
+    line-height: 1.3;
+    color: #efecf8;
+  }
+
+  .bandColsDouble {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .bandColLeft {
+    border-right: 0.35mm solid #20202a;
+  }
+
+  .bandRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1mm;
+    border-bottom: 0.2mm solid #d8d5ce;
+    font-family: var(--font-geist-mono), monospace;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.3;
+    color: #111;
+    padding: 0.8mm 2mm;
+    font-size: 8.5pt;
+  }
+
+  .bandRowDense {
+    padding: 0.55mm 1.8mm;
+    font-size: 7.8pt;
+  }
+
+  .bandRowDouble {
+    padding: 0.65mm 1.2mm;
+    font-size: 7.4pt;
+  }
+
+  .bandRowMilestone {
+    background: #ece8f7;
+    font-weight: 700;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .bandRowFinish {
+    background: #20202a;
+    color: #fff;
+    font-weight: 700;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .bandDist {
+    color: #555;
+  }
+
+  .bandRowMilestone .bandDist,
+  .bandRowFinish .bandDist {
+    color: inherit;
+  }
+
+  .bandTime {
+    font-weight: 600;
+  }
+
+  .bandTapeTab {
+    margin-top: auto;
+    min-height: 30mm;
+    border-top: 0.35mm dashed #666;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5mm;
+    padding: 2mm;
+    color: #666;
+    font-size: 6.5pt;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  .bandSpareTag {
+    font-weight: 700;
+    color: #333;
+  }
+}

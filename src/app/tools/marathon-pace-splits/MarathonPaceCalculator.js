@@ -14,6 +14,7 @@ import { getToolCopy, toolPath, TOOL_SLUGS } from '../../../lib/tools-seo';
 import { getAppStoreUrl } from '../../../lib/app-store';
 import { SUPPORTED_LOCALES, LOCALE_NAMES } from '../../../lib/i18n';
 import styles from '../tools.module.css';
+import bandStyles from './paceBand.module.css';
 
 function splitSecondsToClockInputs(totalSeconds) {
   const h = Math.floor(totalSeconds / 3600);
@@ -90,9 +91,32 @@ export default function MarathonPaceCalculator({ locale = 'en' }) {
 
   const primaryPace = result ? (unit === 'km' ? result.avgPaceKm : result.avgPaceMi) : 0;
   const altPace = result ? (unit === 'km' ? result.avgPaceMi : result.avgPaceKm) : 0;
+  const unitName = unit === 'km' ? 'km' : 'mi';
   const unitSuffix = unit === 'km' ? '/km' : '/mi';
   const altSuffix = unit === 'km' ? '/mi' : '/km';
   const marathonChart = useMemo(() => getMarathonPaceChart(), []);
+
+  const isDoubleBand = Boolean(result && result.splits.length > 27);
+  const isDenseBand = Boolean(result && !isDoubleBand && result.splits.length > 22);
+  const bandSplitMid = result ? Math.ceil(result.splits.length / 2) : 0;
+
+  function renderBandRow(row, isFinish) {
+    const isMilestone = !row.isPartial && row.index % 5 === 0;
+    const distLabel = row.isPartial ? row.endDist.toFixed(1) : String(row.index);
+    const rowClasses = [
+      bandStyles.bandRow,
+      isDoubleBand ? bandStyles.bandRowDouble : isDenseBand ? bandStyles.bandRowDense : '',
+      isFinish ? bandStyles.bandRowFinish : isMilestone ? bandStyles.bandRowMilestone : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
+    return (
+      <div key={row.index} className={rowClasses}>
+        <span className={bandStyles.bandDist}>{distLabel}</span>
+        <span className={bandStyles.bandTime}>{formatClock(row.cumulativeSeconds)}</span>
+      </div>
+    );
+  }
 
   return (
     <main className={styles.page}>
@@ -275,7 +299,65 @@ export default function MarathonPaceCalculator({ locale = 'en' }) {
         </section>
 
         {result && (
-          <section className={styles.tableSection} aria-labelledby="splits-table-heading">
+          <section className={bandStyles.bandSheet} aria-hidden="true">
+            <div className={bandStyles.bandSheetHeader}>
+              <h2 className={bandStyles.bandSheetTitle}>{copy.bandSheetTitle}</h2>
+              <p className={bandStyles.bandSheetSummary}>
+                {copy.raceLabels[raceKey]} · {formatClock(result.totalSeconds)} · {formatPaceSeconds(primaryPace)}
+                {unitSuffix} · {copy.strategies[strategy]}
+              </p>
+              <p className={bandStyles.bandSheetInstructions}>{copy.bandInstructions}</p>
+            </div>
+            <div className={bandStyles.bandsRow}>
+              {[false, true].map((isSpare) => (
+                <div key={isSpare ? 'spare' : 'primary'} className={bandStyles.bandCutGuide}>
+                  <div
+                    className={`${bandStyles.band} ${isDoubleBand ? bandStyles.bandDouble : bandStyles.bandSingle}`}
+                  >
+                    <div className={bandStyles.bandHeader}>
+                      <p className={bandStyles.bandBrand}>
+                        PACEGURU · {copy.raceLabels[raceKey]} ({unitName})
+                      </p>
+                      <p className={bandStyles.bandGoal}>{formatClock(result.totalSeconds)}</p>
+                      <p className={bandStyles.bandMeta}>
+                        {formatPaceSeconds(primaryPace)}
+                        {unitSuffix} · {copy.bandHalfLabel} {formatClock(result.firstHalfSeconds)}
+                        {strategy !== 'even' ? ` · ${strategy === 'negative-mild' ? '±1.5%' : '±3%'}` : ''}
+                      </p>
+                    </div>
+                    {isDoubleBand ? (
+                      <div className={bandStyles.bandColsDouble}>
+                        <div className={bandStyles.bandColLeft}>
+                          {result.splits
+                            .slice(0, bandSplitMid)
+                            .map((row) => renderBandRow(row, false))}
+                        </div>
+                        <div>
+                          {result.splits
+                            .slice(bandSplitMid)
+                            .map((row, i, arr) => renderBandRow(row, i === arr.length - 1))}
+                        </div>
+                      </div>
+                    ) : (
+                      <div>
+                        {result.splits.map((row, i, arr) =>
+                          renderBandRow(row, i === arr.length - 1),
+                        )}
+                      </div>
+                    )}
+                    <div className={bandStyles.bandTapeTab}>
+                      <span>✂ {copy.bandTapeLabel}</span>
+                      {isSpare && <span className={bandStyles.bandSpareTag}>{copy.bandSpareLabel}</span>}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {result && (
+          <section className={`${styles.tableSection} ${styles.noPrint}`} aria-labelledby="splits-table-heading">
             <div className={styles.sectionHeading}>
               <div>
                 <p className={styles.eyebrow}>{copy.checkpointsTitle}</p>

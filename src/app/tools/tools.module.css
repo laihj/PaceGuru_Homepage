@@ -733,6 +733,7 @@
 @media print {
   .page {
     background: #fff;
+    min-height: auto;
   }
   .noPrint {
     display: none !important;
